@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plagas UY | Control de plagas en Montevideo, Canelones y Maldonado (demo)</title>
+<meta name="description" content="Demo de nueva página de inicio para Plagas UY. Control de plagas con flota propia de 24 móviles, certificación ISO 9001:2015 y urgencias 24 horas.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --asfalto:#0F1512; --carbon:#18211C; --verde:#2BD45A; --verde-marca:#00963F; --hueso:#EEF3EC; --ambar:#FFC963;
+  --gris:#9DADA4;
+  --sky1:#bcd6cc; --sky2:#e6efe6; --far:#8fa89c; --mid:#3d5248; --bld:#1a2620; --road:#252b28; --walk:#3a423e;
+  --winfill:#2b3b33; --winop:0; --ink:#0F1512; --beam:0;
+  --bar:0px;
+  --ff:'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--ff);font-variation-settings:'wdth' 100;background:var(--asfalto);color:var(--hueso);line-height:1.5;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--verde);color:var(--asfalto);padding:10px 14px;border-radius:8px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
+
+/* ---------- Cabecera ---------- */
+.top{position:fixed;inset:12px 12px auto;z-index:50;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 18px;
+  background:rgba(15,21,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;border:1px solid rgba(238,243,236,.08)}
+.top .logo{height:38px;width:auto}
+.top nav{display:none;gap:22px;margin-left:auto;font-size:15px}
+.top nav a{text-decoration:none;opacity:.82}
+.top nav a:hover{opacity:1;color:var(--verde)}
+.top .cta{margin-left:auto;background:var(--verde);color:var(--asfalto);text-decoration:none;font-weight:750;padding:11px 16px;border-radius:12px;font-size:15px;white-space:nowrap}
+.top .tel{display:none;text-decoration:none;font-weight:700;font-size:15px;color:var(--verde);white-space:nowrap}
+@media (min-width:960px){
+  .top{inset:16px 24px auto}
+  .top nav{display:flex}
+  .top .cta{margin-left:0}
+  .top .tel{display:inline}
+}
+
+/* ---------- Recorrido ---------- */
+.ride{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2))}
+.layer{position:absolute;left:0;bottom:var(--bar);transform-origin:0 100%;will-change:transform}
+.layer svg{display:block}
+.ground{position:absolute;left:0;right:0;bottom:0;height:var(--bar);background:var(--road)}
+.c-far{fill:var(--far)} .c-mid{fill:var(--mid)} .c-bld{fill:var(--bld)} .c-road{fill:var(--road)} .c-walk{fill:var(--walk)}
+.c-win{fill:var(--winfill)}
+.lit{fill:var(--ambar);opacity:var(--winop)}
+#car{position:absolute;bottom:var(--bar);will-change:transform;transform-origin:50% 100%}
+#car .beam{opacity:var(--beam)}
+.speed{position:absolute;left:0;right:0;bottom:calc(var(--bar) + 4%);height:40%;pointer-events:none;opacity:0}
+.speed i{position:absolute;height:2px;background:linear-gradient(90deg,transparent,rgba(238,243,236,.55));border-radius:2px}
+
+.hero-copy{position:absolute;left:20px;right:20px;top:96px;color:var(--ink);transition:color .5s}
+.hero-copy h1{font-variation-settings:'wdth' 125;font-weight:850;font-size:clamp(34px,9.6vw,92px);line-height:.98;letter-spacing:-.025em;max-width:13ch}
+.hero-copy p{margin-top:14px;font-size:16px;max-width:42ch;opacity:.86}
+.hero-copy .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:750;font-size:16px;padding:14px 18px;border-radius:14px;border:0;cursor:pointer;font-family:inherit}
+.btn.v{background:var(--verde);color:var(--asfalto)}
+.btn.o{background:rgba(15,21,18,.9);color:var(--hueso)}
+.btn svg{width:18px;height:18px;flex:none}
+.cue{position:absolute;left:50%;bottom:calc(var(--bar) + 14px);transform:translateX(-50%);font-size:13px;color:var(--hueso);background:rgba(15,21,18,.7);padding:7px 12px;border-radius:99px;white-space:nowrap;transition:opacity .4s}
+@media (min-width:960px){
+  .hero-copy{left:max(40px,6vw);top:118px;max-width:820px}
+  .hero-copy h1{font-size:clamp(48px,5.2vw,88px);max-width:16ch}
+  .hero-copy p{font-size:18px}
+}
+
+.hud{position:absolute;left:20px;right:20px;top:78px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;color:var(--ink);transition:color .5s,opacity .4s;pointer-events:none}
+.hud .clock{font-variation-settings:'wdth' 62;font-weight:800;font-size:40px;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.hud .where{font-size:13px;font-weight:600;opacity:.85;margin-top:2px}
+.hud ol{list-style:none;display:flex;gap:6px}
+.hud li{width:26px;height:6px;border-radius:3px;background:currentColor;opacity:.22;transition:opacity .3s,background .3s}
+.hud li.on{opacity:1;background:var(--verde)}
+.hud li.done{opacity:.6}
+@media (min-width:960px){.hud{left:max(40px,6vw);right:max(40px,6vw);top:100px}.hud .clock{font-size:56px}.hud li{width:44px}}
+
+.caps{position:absolute;left:20px;right:20px;top:150px;pointer-events:none;color:var(--ink);transition:color .5s}
+.cap{position:absolute;left:0;top:0;max-width:16ch;font-variation-settings:'wdth' 125;font-weight:820;font-size:clamp(28px,7.4vw,64px);line-height:1.02;letter-spacing:-.02em;opacity:0;will-change:transform,opacity}
+.cap small{display:block;margin-top:12px;font-variation-settings:'wdth' 100;font-weight:500;font-size:15px;letter-spacing:0;line-height:1.45;max-width:36ch;opacity:.85}
+@media (min-width:960px){.caps{left:max(40px,6vw);top:190px}.cap{max-width:18ch}.cap small{font-size:17px}}
+
+.call{position:absolute;right:16px;top:150px;width:min(330px,calc(100% - 32px));background:var(--hueso);color:var(--asfalto);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center;opacity:0;transform:translateY(-12px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.call .ic{width:42px;height:42px;border-radius:50%;background:var(--verde);display:grid;place-items:center;flex:none}
+.call b{display:block;font-size:15px}
+.call span{font-size:13px;opacity:.75}
+@media (min-width:960px){.call{right:max(40px,6vw);top:170px}}
+@media (max-width:959px){.call{top:172px}}
+
+/* Escenas */
+.scene{position:absolute;inset:0;clip-path:circle(0 at 50% 50%);visibility:hidden;background:#000}
+.scene > svg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:16px;right:16px;bottom:calc(var(--bar) + 16px);background:rgba(15,21,18,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;padding:20px 20px 22px;opacity:0;transform:translateY(16px);border:1px solid rgba(238,243,236,.08)}
+.card .meta{font-size:13px;color:var(--verde);font-weight:650}
+.card h2{font-variation-settings:'wdth' 125;font-weight:850;font-size:clamp(30px,8vw,58px);line-height:1;letter-spacing:-.02em;margin-top:6px}
+.card .lead{font-weight:700;margin-top:10px;font-size:17px}
+.card p{margin-top:6px;color:#cdd8d0;font-size:15.5px;max-width:44ch}
+.card a{display:inline-block;margin-top:14px;color:var(--verde);font-weight:700;text-underline-offset:4px}
+@media (min-width:960px){
+  .card{left:max(40px,6vw);right:auto;bottom:auto;top:50%;width:440px;padding:30px 30px 32px;transform:translateY(calc(-50% + 16px))}
+  .card.in{transform:translateY(-50%)}
+  .card p{font-size:16.5px}
+}
+.scene .tag{font-family:var(--ff);font-size:22px;font-weight:700}
+
+/* ---------- Secciones ---------- */
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section.blk{padding:96px 0}
+.blk h2{font-variation-settings:'wdth' 125;font-weight:850;font-size:clamp(32px,6vw,64px);line-height:1;letter-spacing:-.02em;max-width:18ch}
+.blk .intro{margin-top:16px;max-width:58ch;color:#c8d4cc;font-size:17px}
+
+.fleet{background:var(--asfalto)}
+.fleet .grid{display:grid;gap:28px;margin-top:40px}
+.big24{font-variation-settings:'wdth' 62;font-weight:900;font-size:clamp(160px,38vw,340px);line-height:.8;color:var(--verde);letter-spacing:-.03em}
+.fleet .photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fleet .photos img{border-radius:16px;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;background:var(--carbon)}
+.fleet .photos img:first-child{grid-column:1/-1;aspect-ratio:2.2/1}
+.fleet figcaption{font-size:13px;color:var(--gris);margin-top:8px}
+.fleet .facts{display:grid;gap:22px;margin-top:8px}
+.fleet .facts h3{font-size:19px;font-weight:750}
+.fleet .facts p{color:#c8d4cc;font-size:16px;margin-top:4px}
+@media (min-width:960px){.fleet .grid{grid-template-columns:0.9fr 1.1fr;align-items:start}}
+
+.svc{background:var(--hueso);color:var(--asfalto)}
+.svc .intro{color:#3e4a43}
+.svc ul{list-style:none;margin-top:44px;display:grid;border-top:2px solid var(--asfalto)}
+.svc li a{display:grid;grid-template-columns:44px 1fr auto;gap:4px 14px;align-items:center;text-decoration:none;padding:18px 4px;border-bottom:1px solid rgba(15,21,18,.18);transition:background .2s,padding .2s}
+.svc li a:hover{background:#dfe8df;padding-inline:12px}
+.svc li svg{width:40px;height:40px;grid-row:1/3}
+.svc li b{font-variation-settings:'wdth' 118;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.svc li span{grid-column:2;font-size:15px;color:#3e4a43}
+.svc li em{grid-row:1/3;grid-column:3;font-style:normal;font-size:14px;font-weight:700;color:var(--verde-marca);white-space:nowrap}
+@media (min-width:960px){.svc ul{grid-template-columns:1fr 1fr;column-gap:48px}.svc li a{padding:22px 4px}}
+@media (max-width:520px){.svc li em{display:none}.svc li a{grid-template-columns:44px 1fr}}
+
+.creds{background:var(--carbon)}
+.creds .row{display:grid;gap:14px;margin-top:40px}
+.cred{padding:22px;border-radius:18px;background:var(--asfalto);border:1px solid rgba(238,243,236,.08)}
+.cred b{display:block;font-variation-settings:'wdth' 118;font-weight:800;font-size:22px;line-height:1.1}
+.cred p{margin-top:8px;color:#c8d4cc;font-size:15.5px}
+.cred img{height:54px;width:auto;margin-bottom:14px;background:#fff;border-radius:8px;padding:4px 8px}
+@media (min-width:760px){.creds .row{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.creds .row{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+
+.reviews{background:var(--asfalto)}
+.reviews .box{margin-top:36px;display:grid;gap:24px;align-items:center}
+.score{display:flex;align-items:flex-end;gap:18px}
+.score .n{font-variation-settings:'wdth' 62;font-weight:900;font-size:clamp(120px,26vw,220px);line-height:.8;letter-spacing:-.03em}
+.stars{color:var(--ambar);font-size:30px;letter-spacing:4px}
+.score small{display:block;color:#c8d4cc;font-size:16px;margin-top:6px}
+.reviews p.txt{color:#c8d4cc;max-width:52ch;font-size:17px}
+@media (min-width:960px){.reviews .box{grid-template-columns:auto 1fr;gap:64px}}
+
+.bases{background:var(--hueso);color:var(--asfalto)}
+.bases .intro{color:#3e4a43}
+.bases .list{display:grid;gap:0;margin-top:40px;border-top:2px solid var(--asfalto)}
+.base{padding:20px 4px;border-bottom:1px solid rgba(15,21,18,.18);display:grid;gap:4px}
+.base b{font-variation-settings:'wdth' 118;font-weight:800;font-size:21px}
+.base span{color:#3e4a43}
+.base a{color:var(--verde-marca);font-weight:700;font-size:15px;text-underline-offset:4px;justify-self:start}
+.bases .note{margin-top:24px;font-size:16px;max-width:60ch}
+@media (min-width:860px){.bases .list{grid-template-columns:1fr 1fr;column-gap:48px}}
+
+.contact{background:var(--verde-marca);color:#fff}
+.contact .grid{display:grid;gap:36px;margin-top:8px}
+.contact .intro{color:#e4f3ea}
+.contact .lines{display:grid;gap:10px;margin-top:26px}
+.contact .lines a{display:flex;justify-content:space-between;gap:12px;align-items:center;text-decoration:none;background:rgba(15,21,18,.18);padding:16px 18px;border-radius:14px;font-weight:700}
+.contact .lines a span{font-weight:500;opacity:.85;font-size:14px}
+form{background:var(--asfalto);color:var(--hueso);border-radius:22px;padding:22px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;color:var(--hueso);background:var(--carbon);border:1px solid rgba(238,243,236,.16);border-radius:12px;padding:13px 14px;width:100%}
+textarea{min-height:110px;resize:vertical}
+form .two{display:grid;gap:14px}
+form .note{font-size:14px;color:var(--verde);min-height:1.2em}
+@media (min-width:960px){.contact .grid{grid-template-columns:1fr 1fr;align-items:start}form .two{grid-template-columns:1fr 1fr}}
+
+footer{background:var(--asfalto);padding:40px 0 calc(40px + var(--bar));color:var(--gris);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer img{height:34px;width:auto}
+footer a{color:var(--hueso)}
+
+/* Barra de acciones en celular */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(15,21,18,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:750;padding:13px;border-radius:12px;font-size:16px}
+.mbar a:first-child{background:var(--verde);color:var(--asfalto)}
+.mbar a:last-child{background:var(--carbon);color:var(--hueso)}
+.mbar svg{width:18px;height:18px}
+@media (max-width:959px){:root{--bar:calc(66px + env(safe-area-inset-bottom))}}
+@media (min-width:960px){.mbar{display:none}}
+
+.demo-flag{position:fixed;right:12px;bottom:calc(var(--bar) + 12px);z-index:55;font-size:12px;background:rgba(238,243,236,.92);color:var(--asfalto);padding:6px 10px;border-radius:99px;font-weight:600}
+@media (max-width:959px){.demo-flag{top:72px;bottom:auto;right:14px;font-size:11px;padding:4px 9px}.hud{top:104px}.caps{top:176px}.hero-copy{top:110px}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#servicios">Ir a los servicios</a>
+
+<header class="top">
+  <a href="#inicio" aria-label="Plagas UY, inicio"><img class="logo" src="https://plagas.uy/logo-plagas-uy.svg" alt="Plagas UY" width="76" height="38"></a>
+  <nav aria-label="Principal">
+    <a href="#servicios">Servicios</a><a href="#flota">Flota</a><a href="#resenas">Reseñas</a><a href="#bases">Bases</a><a href="#contacto">Contacto</a>
+  </nav>
+  <a class="tel" href="tel:+59894959197">094 95 91 97</a>
+  <a class="cta" href="#contacto">Pedí tu presupuesto</a>
+</header>
+
+<main id="inicio">
+<section class="ride" id="recorrido" aria-label="Recorrido de un móvil de Plagas UY">
+  <div class="stage" id="stage">
+    <div class="layer" id="farL"></div>
+    <div class="layer" id="midL"></div>
+    <div class="layer" id="worldL"></div>
+    <div class="speed" id="speed" aria-hidden="true"></div>
+    <svg id="car" viewBox="-40 -10 640 250" aria-hidden="true"></svg>
+    <div class="ground" aria-hidden="true"></div>
+
+    <div class="hud" id="hud" aria-hidden="true">
+      <div><div class="clock" id="clock">09:15</div><div class="where" id="where">Base Ciudad de la Costa</div></div>
+      <ol id="stops"><li></li><li></li><li></li><li></li></ol>
+    </div>
+
+    <div class="hero-copy" id="hero">
+      <h1>Control de plagas, puerta a puerta.</h1>
+      <p>Más de 25 años, certificación ISO 9001:2015 y la única flota propia de 24 móviles del país. Montevideo, Canelones y Maldonado. Urgencias 24 horas.</p>
+      <div class="acts">
+        <a class="btn v" href="#contacto">Pedí tu presupuesto</a>
+        <a class="btn o" href="https://wa.me/59893323269"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4Z"/></svg>WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="caps" id="caps" aria-hidden="true"></div>
+
+    <div class="call" id="call" aria-hidden="true">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0F1512"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></div>
+      <div><b>Urgencia entrante, 03:08</b><span>Roedores en un restaurante de Montevideo</span></div>
+    </div>
+
+    <div class="cue" id="cue">Deslizá para arrancar el recorrido</div>
+  </div>
+</section>
+
+<section class="blk fleet" id="flota">
+  <div class="wrap">
+    <h2>24 móviles propios. No es una forma de decir.</h2>
+    <p class="intro">Es la mayor flota dedicada exclusivamente al control de plagas del país, y es nuestra, no tercerizada. Por eso cuando llamás por una urgencia hay un móvil disponible, no una lista de espera.</p>
+    <div class="grid">
+      <div>
+        <div class="big24" aria-hidden="true">24</div>
+        <div class="facts">
+          <div><h3>Dedicación exclusiva</h3><p>Más de 25 años haciendo únicamente control de plagas. Es nuestra especialidad total.</p></div>
+          <div><h3>Urgencias 24 horas</h3><p>Cuando la plaga no espera, nosotros tampoco. Respuesta real las 24 h.</p></div>
+        </div>
+      </div>
+      <figure>
+        <div class="photos">
+          <img src="https://plagas.uy/img/flota-y-sede-plagas-uy.webp" alt="Sede de Plagas UY con parte de la flota de 24 móviles estacionada" loading="lazy" width="1000" height="456">
+          <img src="https://plagas.uy/img/flota-electrica-plagas-uy.webp" alt="Móviles eléctricos de Plagas UY cargando en la base" loading="lazy" width="1000" height="756">
+          <img src="https://plagas.uy/img/flota-aerea-plagas-uy.webp" alt="Vista aérea de los móviles de Plagas UY en la sede" loading="lazy" width="1000" height="756">
+        </div>
+        <figcaption>Nuestra sede, con parte de la flota. Móviles eléctricos cargando en la base, listos para salir.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="blk svc" id="servicios">
+  <div class="wrap">
+    <h2>Una sola especialidad, dominada por completo.</h2>
+    <p class="intro">En Plagas UY el control de plagas no es uno más de nuestros servicios: es el único. Elegí la plaga que tenés y mirá cómo la tratamos.</p>
+    <ul id="svcList"></ul>
+  </div>
+</section>
+
+<section class="blk creds" id="credenciales">
+  <div class="wrap">
+    <h2>Protocolos certificados, habilitación oficial.</h2>
+    <div class="row">
+      <div class="cred"><img src="https://plagas.uy/img/logo-certificado-ISO-recortado.webp" alt="Certificación ISO 9001:2015" loading="lazy" width="400" height="150"><b>ISO 9001:2015</b><p>Trabajamos con protocolos certificados para resolver con precisión, seguridad y rapidez.</p></div>
+      <div class="cred"><b>MSP y las 3 Intendencias</b><p>Habilitada por el Ministerio de Salud Pública y las Intendencias de Montevideo, Canelones y Maldonado.</p></div>
+      <div class="cred"><b>Más de 25 años</b><p>Veinticinco años dedicados por completo a esta disciplina.</p></div>
+      <div class="cred"><b>Flota propia</b><p>24 móviles, ninguno tercerizado. Llegamos rápido y resolvemos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk reviews" id="resenas">
+  <div class="wrap">
+    <h2>Lo que dicen nuestros clientes.</h2>
+    <div class="box">
+      <div class="score"><div class="n">4,6</div><div><div class="stars" aria-label="Promedio de 4,6 estrellas">★★★★★</div><small>Más de 300 reseñas en Google</small></div></div>
+      <div>
+        <p class="txt">Son opiniones públicas de clientes reales: podés leerlas todas, incluidas las críticas, y ver cómo respondemos.</p>
+        <p style="margin-top:20px"><a class="btn v" href="https://maps.google.com/?cid=16881055885002300054">Leer las reseñas en Google</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk bases" id="bases">
+  <div class="wrap">
+    <h2>Bases propias para llegar rápido.</h2>
+    <p class="intro">Tenemos bases en Montevideo, Canelones y Maldonado para llegar rápido a donde nos necesites.</p>
+    <div class="list">
+      <div class="base"><b>Ciudad de la Costa, base principal</b><span>Paul Harris y Rambla Costanera, Bajada 19. Solymar, Canelones.</span><a href="https://www.google.com/maps/search/?api=1&amp;query=-34.932794%2C-54.938330">Cómo llegar</a></div>
+      <div class="base"><b>Montevideo</b><span>Guadalupe 1680, Montevideo.</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Guadalupe%201680%2C%20Montevideo%2C%20Uruguay">Cómo llegar</a></div>
+      <div class="base"><b>Maldonado</b><span>Av. Martiniano Chiossi 376, Maldonado.</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Martiniano%20Chiossi%20376%2C%20Maldonado%2C%20Uruguay">Cómo llegar</a></div>
+      <div class="base"><b>Punta del Este</b><span>Bvar. Artigas esq. Nilo Berreta, Punta del Este, Maldonado.</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Bulevar%20Artigas%20y%20Nilo%20Berreta%2C%20Punta%20del%20Este%2C%20Uruguay">Cómo llegar</a></div>
+    </div>
+    <p class="note">La atención es centralizada: desde cualquier zona llamanos al 094 95 91 97 o escribinos al 093 32 32 69.</p>
+  </div>
+</section>
+
+<section class="blk contact" id="contacto">
+  <div class="wrap grid">
+    <div>
+      <h2>Pedí tu presupuesto sin cargo.</h2>
+      <p class="intro">Contanos tu problema y te respondemos a la brevedad. También podés escribirnos por WhatsApp o llamarnos.</p>
+      <div class="lines">
+        <a href="https://wa.me/59893323269">WhatsApp 093 32 32 69 <span>Escribinos</span></a>
+        <a href="tel:+59894959197">094 95 91 97 <span>Llamanos</span></a>
+        <a href="https://wa.me/59894263030">094 26 30 30 <span>Fuera de horario</span></a>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label>Nombre<input name="nombre" autocomplete="name"></label>
+        <label>Teléfono o WhatsApp<input name="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>Email<input name="email" type="email" autocomplete="email"></label>
+      <div class="two">
+        <label>Departamento<select name="depto"><option value="">Elegí tu departamento</option><option>Montevideo</option><option>Canelones</option><option>Maldonado</option><option>San José</option><option>Lavalleja</option></select></label>
+        <label>Zona o barrio<input name="zona"></label>
+      </div>
+      <label>¿Cuándo preferís que te contactemos?<select name="horario"><option>Sin preferencia</option><option>Lunes a viernes, 9 a 12 h</option><option>Lunes a viernes, 13 a 17 h</option><option>Sábados, 9 a 13 h</option></select></label>
+      <label>Contanos tu problema<textarea name="msg"></textarea></label>
+      <button class="btn v" type="submit">Enviar consulta</button>
+      <p class="note" id="formNote" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="https://plagas.uy/logo-plagas-uy.svg" alt="Plagas UY" width="68" height="34">
+    <span>Control de plagas en Montevideo, Canelones y Maldonado.</span>
+    <a href="https://portalclientes.plagas.uy">Portal clientes</a>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Contacto rápido">
+  <a href="https://wa.me/59893323269"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4Z"/></svg>WhatsApp</a>
+  <a href="tel:+59894959197"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>Llamar</a>
+</nav>
+<div class="demo-flag">Demo, no es la web oficial</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="ant"><ellipse cx="-7" cy="0" rx="5" ry="3.6"/><ellipse cx="0" cy="0" rx="3" ry="2.4"/><ellipse cx="6" cy="0" rx="3.2" ry="3"/>
+      <path d="M-1 0 L-6 -6 M-1 0 L-6 6 M0 0 L0 -7 M0 0 L0 7 M1 0 L5 -6 M1 0 L5 6 M8 -1 L12 -5 M8 1 L12 5" stroke-width="1.2" fill="none"/></g>
+    <g id="mosq"><path d="M-8 0 L6 0" stroke-width="2"/><ellipse cx="-1" cy="-5" rx="6" ry="2.6" fill="rgba(230,230,255,.55)" stroke="none" transform="rotate(-25)"/><ellipse cx="-1" cy="5" rx="6" ry="2.6" fill="rgba(230,230,255,.45)" stroke="none" transform="rotate(25)"/><path d="M6 0 L13 1" stroke-width="1"/><path d="M-2 0 L-7 8 M1 0 L-2 9 M3 0 L4 9" stroke-width=".8"/></g>
+    <g id="rat"><path d="M-46 4 C-70 2 -86 -6 -100 -18" fill="none" stroke-width="4" stroke-linecap="round"/><ellipse cx="-12" cy="0" rx="38" ry="21"/><path d="M18 -10 Q40 -6 50 4 Q36 12 18 12 Z"/><circle cx="16" cy="-16" r="9"/><circle cx="38" cy="-1" r="2.4" fill="#ff6b5b"/><path d="M-30 18 L-34 26 M2 18 L6 26" stroke-width="4" stroke-linecap="round"/></g>
+  </defs>
+</svg>
+
+<script>
+(() => {
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const sstep = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const NS = 'http://www.w3.org/2000/svg';
+
+/* ---------- Servicios (datos de plagas.uy) ---------- */
+const SVC = [
+  ['Termitas', 'Detección con tecnología TERMATRAC.', 'eliminacion-de-termitas'],
+  ['Roedores', 'Ratas y ratones, con cebado seguro.', 'eliminacion-de-roedores'],
+  ['Cucarachas', 'Tratamientos que las eliminan de raíz.', 'fumigacion-de-cucarachas'],
+  ['Chinches', 'Chinches de cama, protocolo intensivo.', 'eliminacion-de-chinches'],
+  ['Moscas', 'Control con solución FLYHUNT.', 'control-de-moscas'],
+  ['Mosquitos', 'Manejo integrado para reducirlos.', 'control-de-mosquitos'],
+  ['Hormigas', 'Hormigueros y rutas de acceso.', 'invasion-de-hormigas'],
+  ['Pulgas', 'Tratamos también huevos y larvas.', 'control-de-pulgas'],
+  ['Arañas', 'Araña de rincón y sus refugios.', 'control-de-aranas'],
+  ['Aves y palomas', 'Exclusión y manejo de aves urbanas.', 'aves'],
+];
+const ICON = {
+  Termitas: '<ellipse cx="20" cy="22" rx="6" ry="9"/><circle cx="20" cy="11" r="4"/><path d="M14 18 8 14M14 23 7 23M14 28 9 32M26 18l6-4M26 23h7M26 28l5 4M18 8l-3-4M22 8l3-4" fill="none" stroke-width="2"/>',
+  Roedores: '<path d="M6 26c2-8 9-12 17-11 5 1 9 5 11 9-4 2-9 3-15 3H6Z"/><circle cx="24" cy="12" r="4"/><path d="M6 26C3 26 2 30 4 33" fill="none" stroke-width="2"/>',
+  Cucarachas: '<ellipse cx="20" cy="22" rx="8" ry="12"/><path d="M12 16 5 12M12 22H4M12 28l-6 5M28 16l7-4M28 22h8M28 28l6 5M17 10l-4-7M23 10l4-7" fill="none" stroke-width="2"/>',
+  Chinches: '<ellipse cx="20" cy="22" rx="11" ry="9"/><circle cx="20" cy="11" r="3.5"/><path d="M9 18 4 15M9 24 4 27M31 18l5-3M31 24l5 3" fill="none" stroke-width="2"/>',
+  Moscas: '<ellipse cx="20" cy="23" rx="6" ry="9"/><circle cx="20" cy="12" r="4.5"/><ellipse cx="11" cy="18" rx="8" ry="4" fill-opacity=".45" transform="rotate(-25 11 18)"/><ellipse cx="29" cy="18" rx="8" ry="4" fill-opacity=".45" transform="rotate(25 29 18)"/>',
+  Mosquitos: '<path d="M8 26 32 16" fill="none" stroke-width="2.5"/><ellipse cx="18" cy="15" rx="8" ry="3" fill-opacity=".45" transform="rotate(-50 18 15)"/><path d="M32 16l6-3M14 24l-4 9M19 22l-2 10M24 20l2 10" fill="none" stroke-width="1.6"/>',
+  Hormigas: '<circle cx="9" cy="22" r="5"/><circle cx="19" cy="22" r="3.4"/><ellipse cx="29" cy="22" rx="6.5" ry="5"/><path d="M17 20l-4-8M19 20v-9M21 20l4-8M17 24l-4 8M19 24v9M21 24l4 8M6 18 3 12" fill="none" stroke-width="1.8"/>',
+  Pulgas: '<path d="M10 28c0-10 6-18 15-18 4 0 7 3 7 7 0 8-8 12-15 12Z"/><path d="M14 28l-5 6M20 29l2 6M26 26l7 7" fill="none" stroke-width="2"/>',
+  'Arañas': '<circle cx="20" cy="22" r="7"/><circle cx="20" cy="12" r="4"/><path d="M14 18 5 10M14 21 3 20M14 25 4 30M15 27 9 36M26 18l9-8M26 21h11M26 25l10 5M25 27l6 9" fill="none" stroke-width="2"/>',
+  'Aves y palomas': '<path d="M4 24c6-1 10-6 14-6 5 0 7 4 12 4l6-3-3 6c-2 4-8 8-15 8-6 0-11-4-14-9Z"/><circle cx="31" cy="16" r="4"/><path d="M35 16l4 1" fill="none" stroke-width="2"/>',
+};
+$('#svcList').innerHTML = SVC.map(([n, d, slug]) =>
+  `<li><a href="https://plagas.uy/${slug}"><svg viewBox="0 0 40 40" fill="#0F1512" stroke="#0F1512" aria-hidden="true">${ICON[n]}</svg><b>${n}</b><span>${d}</span><em>Ver servicio</em></a></li>`).join('');
+
+$('#form').addEventListener('submit', e => { e.preventDefault(); $('#formNote').textContent = 'Esto es una demo: la consulta no se envía. En la web real llega al equipo de Plagas UY.'; });
+
+/* ---------- Auto (vista lateral, flota negra con verde) ---------- */
+function carSVG(num, withBeam) {
+  const wheel = (cx, id) => `<g class="wheel" id="${id}" transform="translate(${cx} 173)">
+      <circle r="54" fill="#070908"/><circle r="50" fill="#0c100e"/><circle r="31" fill="#2a3530"/><circle r="31" fill="none" stroke="#2BD45A" stroke-width="3"/>
+      <g class="spk" fill="#56645c">${[0, 72, 144, 216, 288].map(a => `<rect x="-4" y="-29" width="8" height="24" rx="3" transform="rotate(${a})"/>`).join('')}</g><circle r="7" fill="#9aa8a0"/></g>`;
+  return `${withBeam ? `<defs><linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".85"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient></defs>
+    <path class="beam" d="M498 112 L900 70 L900 200 Z" fill="url(#bm)"/>` : ''}
+    <ellipse cx="265" cy="228" rx="250" ry="10" fill="rgba(0,0,0,.35)"/>
+    <path d="M30 170 L22 122 Q22 96 46 90 L118 34 Q126 28 140 27 L300 25 Q318 25 330 34 L392 82 L472 96 Q500 101 506 124 L510 160 Q510 172 498 174 L462 174 A62 62 0 0 0 338 174 L182 174 A62 62 0 0 0 58 174 L40 174 Q31 174 30 170 Z" fill="#101412"/>
+    <path d="M128 40 L228 37 L228 86 L108 88 Z" fill="#1d2b26"/><path d="M238 37 L300 35 Q312 35 320 43 L366 84 L238 86 Z" fill="#1d2b26"/>
+    <path d="M100 90 L124 34 L302 30 Q316 30 326 40 L380 88" fill="none" stroke="#2BD45A" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M504 142 Q420 150 330 128 Q240 106 150 118 Q90 126 26 112" fill="none" stroke="#2BD45A" stroke-width="10" stroke-linecap="round"/>
+    <path d="M60 172 L182 172 M338 172 L462 172" stroke="#2BD45A" stroke-width="6"/>
+    <path d="M232 88 L232 168" stroke="#070908" stroke-width="2"/>
+    <text x="198" y="106" font-family="Archivo, sans-serif" font-size="12" font-weight="700" fill="#EEF3EC" opacity=".9">Control total</text>
+    <text x="194" y="140" font-family="Archivo, sans-serif" font-size="34" font-weight="900" fill="#EEF3EC" letter-spacing="-1">plagas</text>
+    <text x="304" y="140" font-family="Archivo, sans-serif" font-size="20" font-weight="900" fill="#2BD45A">UY</text>
+    <circle cx="150" cy="104" r="15" fill="none" stroke="#EEF3EC" stroke-width="3"/><text x="150" y="110" text-anchor="middle" font-family="Archivo, sans-serif" font-size="17" font-weight="800" fill="#EEF3EC">${num}</text>
+    <path d="M482 104 Q500 106 504 118 L486 118 Z" fill="#fff3c4"/><rect x="20" y="112" width="10" height="20" rx="3" fill="#ff4d3d"/>
+    <path d="M318 92 L340 92" stroke="#3b4a43" stroke-width="5" stroke-linecap="round"/>
+    ${wheel(120, 'w1' + num)}${wheel(400, 'w2' + num)}`;
+}
+const car = $('#car');
+car.innerHTML = carSVG(17, true);
+const wheels = [car.querySelector('#w117'), car.querySelector('#w217')];
+
+/* ---------- Mundo ---------- */
+const WY = 800; // vereda
+const X = [300, 3300, 6300, 9300, 12300, 15300]; // posición del auto en cada parada
+const DOOR = 820; // distancia del auto a la puerta
+const WORLD_W = 17200;
+
+function windows(x, y, w, h, cols, rows, pad = 18) {
+  let s = ''; const cw = (w - pad * (cols + 1)) / cols, ch = (h - pad * (rows + 1)) / rows;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const wx = x + pad + c * (cw + pad), wy = y + pad + r * (ch + pad);
+    s += `<rect class="c-win" x="${wx}" y="${wy}" width="${cw}" height="${ch}" rx="3"/>`;
+    if (rnd() > .35) s += `<rect class="lit" x="${wx}" y="${wy}" width="${cw}" height="${ch}" rx="3"/>`;
+  }
+  return s;
+}
+function tree(x, h = 220) {
+  return `<g><rect x="${x - 7}" y="${WY - h * .45}" width="14" height="${h * .45}" class="c-bld"/><circle cx="${x}" cy="${WY - h * .62}" r="${h * .28}" class="c-bld"/><circle cx="${x - h * .2}" cy="${WY - h * .5}" r="${h * .2}" class="c-bld"/><circle cx="${x + h * .2}" cy="${WY - h * .52}" r="${h * .21}" class="c-bld"/></g>`;
+}
+function lamp(x) {
+  return `<g><rect x="${x - 4}" y="${WY - 330}" width="8" height="330" class="c-bld"/><path d="M${x} ${WY - 326} q0 -18 40 -18 h20" stroke="var(--bld)" stroke-width="8" fill="none"/><rect x="${x + 44}" y="${WY - 350}" width="34" height="10" rx="4" class="c-bld"/><ellipse cx="${x + 61}" cy="${WY - 338}" rx="14" ry="5" class="lit"/></g>`;
+}
+function house(x, w, h) {
+  const roof = rnd() > .5;
+  return `<g><rect x="${x}" y="${WY - h}" width="${w}" height="${h}" class="c-bld"/>${roof ? `<path d="M${x - 14} ${WY - h} L${x + w / 2} ${WY - h - w * .32} L${x + w + 14} ${WY - h} Z" class="c-bld"/>` : ''}${windows(x, WY - h, w, h * .62, Math.max(1, Math.round(w / 110)), 1, 22)}</g>`;
+}
+// Paradas
+const doorAt = k => X[k] + DOOR;
+function base(cx, label) {
+  const x = cx - 330;
+  const archs = [0, 1, 2, 3].map(i => `<path d="M${x + 70 + i * 140} ${WY - 150} v-90 a40 40 0 0 1 80 0 v90 Z" fill="#1d2b26" stroke="#2BD45A" stroke-width="7"/>`).join('');
+  const parked = [0, 1].map(i => `<g transform="translate(${cx + 380 + i * 330} ${WY + 8}) scale(.55)">${carSVG(i ? 8 : 6, false)}</g>`).join('');
+  return `<g>
+    <path d="M${x - 30} ${WY - 330} L${x + 330} ${WY - 470} L${x + 690} ${WY - 330} Z" fill="#1d7a37"/>
+    <rect x="${x}" y="${WY - 330}" width="660" height="330" fill="#121815"/>
+    ${archs}
+    <rect x="${x + 280}" y="${WY - 150}" width="100" height="150" fill="#2BD45A"/><rect x="${x + 292}" y="${WY - 138}" width="76" height="138" fill="#0c100e"/>
+    <rect x="${x + 180}" y="${WY - 312}" width="300" height="70" rx="10" fill="#0c100e"/>
+    <text x="${x + 330}" y="${WY - 264}" text-anchor="middle" font-family="Archivo, sans-serif" font-size="40" font-weight="900" fill="#EEF3EC">plagas<tspan fill="#2BD45A">.uy</tspan></text>
+    <rect x="${x + 520}" y="${WY - 110}" width="60" height="90" rx="8" fill="#2a3530"/><rect x="${x + 532}" y="${WY - 98}" width="36" height="22" rx="3" fill="#2BD45A"/>
+    ${parked}
+    <text x="${x}" y="${WY - 350}" font-family="Archivo, sans-serif" font-size="22" font-weight="700" class="c-bld" opacity="0">${label}</text>
+  </g>`;
+}
+function stop1(cx) { // Chalet de madera, Canelones
+  const x = cx - 260, w = 520, h = 300;
+  let planks = ''; for (let i = 1; i < 12; i++) planks += `<path d="M${x} ${WY - h + i * 25} H${x + w}" stroke="#5c3a1f" stroke-width="2"/>`;
+  return `<g><path d="M${x - 30} ${WY - h} L${cx} ${WY - h - 170} L${x + w + 30} ${WY - h} Z" fill="#3a2414"/>
+    <rect x="${x}" y="${WY - h}" width="${w}" height="${h}" fill="#8a5a33"/>${planks}
+    <rect x="${x + 50}" y="${WY - 230}" width="120" height="100" fill="#d9e7df" stroke="#3a2414" stroke-width="10"/><rect x="${x + 350}" y="${WY - 230}" width="120" height="100" fill="#d9e7df" stroke="#3a2414" stroke-width="10"/>
+    <rect x="${cx - 50}" y="${WY - 190}" width="100" height="190" fill="#3a2414"/><circle cx="${cx + 30}" cy="${WY - 95}" r="5" fill="#d8b46a"/>
+    ${[...Array(9)].map((_, i) => `<rect x="${x + w + 30 + i * 22}" y="${WY - 70}" width="10" height="70" fill="#d9cbb3"/>`).join('')}<rect x="${x + w + 24}" y="${WY - 52}" width="210" height="8" fill="#d9cbb3"/>
+    ${tree(x + w + 330, 300)}</g>`;
+}
+function stop2(cx) { // Edificio, Montevideo
+  const x = cx - 220, w = 440, h = 600;
+  let balc = ''; for (let f = 0; f < 5; f++) { const y = WY - h + 40 + f * 104; balc += `<rect x="${x + 30}" y="${y}" width="380" height="64" rx="4" fill="#3c4842"/><rect x="${x + 44}" y="${y + 8}" width="160" height="48" class="c-win"/><rect x="${x + 44}" y="${y + 8}" width="160" height="48" class="lit"/><rect x="${x + 236}" y="${y + 8}" width="160" height="48" class="c-win"/>${f % 2 ? `<rect x="${x + 236}" y="${y + 8}" width="160" height="48" class="lit"/>` : ''}<rect x="${x + 20}" y="${y + 58}" width="400" height="8" fill="#6b7a72"/>`; }
+  return `<g><rect x="${x}" y="${WY - h}" width="${w}" height="${h}" fill="#58645e"/>${balc}
+    <rect x="${cx - 60}" y="${WY - 150}" width="120" height="150" fill="#1b2420"/><rect x="${cx - 50}" y="${WY - 140}" width="100" height="140" fill="#c9d8cf" opacity=".5"/>
+    <rect x="${cx - 90}" y="${WY - 178}" width="180" height="22" fill="#2a3530"/><text x="${cx}" y="${WY - 162}" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="800" fill="#EEF3EC">1418</text>
+    ${tree(x - 120, 260)}</g>`;
+}
+function stop3(cx) { // Casa de playa, Maldonado
+  const x = cx - 280, w = 560, h = 260;
+  return `<g><rect x="${x}" y="${WY - h}" width="${w}" height="${h}" fill="#e9e3d6"/><rect x="${x - 20}" y="${WY - h - 20}" width="${w + 40}" height="24" fill="#cfc6b3"/>
+    <rect x="${x + 40}" y="${WY - 200}" width="200" height="130" fill="#7da9b3"/><rect x="${x + 40}" y="${WY - 200}" width="200" height="130" class="lit" style="opacity:calc(var(--winop)*.7)"/>
+    <rect x="${cx - 45}" y="${WY - 180}" width="90" height="180" fill="#5b4a3a"/>
+    <rect x="${x + 360}" y="${WY - 200}" width="150" height="90" fill="#7da9b3"/>
+    <g fill="#2f5b3a"><rect x="${x + w + 110}" y="${WY - 330}" width="12" height="330" fill="#6b5a44" transform="rotate(4 ${x + w + 116} ${WY})"/>
+      ${[0, 50, 100, 150, 200, 250, 300].map(a => `<ellipse cx="${x + w + 140}" cy="${WY - 330}" rx="90" ry="16" transform="rotate(${a} ${x + w + 140} ${WY - 330}) translate(70 0)"/>`).join('')}</g>
+    <rect x="${x - 160}" y="${WY - 60}" width="70" height="60" rx="6" fill="#3f6fb0"/><ellipse cx="${x - 125}" cy="${WY - 58}" rx="35" ry="7" fill="#2e4a6b"/></g>`;
+}
+function stop4(cx) { // Restaurante, Montevideo (noche)
+  const x = cx - 260, w = 520, h = 380;
+  let bricks = ''; for (let r = 0; r < 14; r++) for (let c = 0; c < 9; c++) bricks += `<rect x="${x + c * 60 + (r % 2) * 30}" y="${WY - h + r * 27}" width="56" height="23" fill="#4a2c24" opacity=".55"/>`;
+  return `<g><rect x="${x}" y="${WY - h}" width="${w}" height="${h}" fill="#3a221c"/>${bricks}
+    <rect x="${x + 60}" y="${WY - 300}" width="400" height="60" rx="8" fill="#151b18"/><text x="${cx}" y="${WY - 259}" text-anchor="middle" font-family="Archivo, sans-serif" font-size="30" font-weight="800" fill="#ffd27a" style="font-variation-settings:'wdth' 120">Parrilla</text>
+    <rect x="${cx - 55}" y="${WY - 190}" width="110" height="190" fill="#ffd27a"/><rect x="${cx - 45}" y="${WY - 180}" width="90" height="180" fill="#f0b452"/>
+    <path d="M${cx - 55} ${WY} L${cx - 130} ${WY + 60} L${cx + 130} ${WY + 60} L${cx + 55} ${WY} Z" fill="#ffd27a" opacity=".18"/>
+    <rect x="${x + 360}" y="${WY - 120}" width="130" height="120" rx="6" fill="#2b4a3a"/><rect x="${x + 352}" y="${WY - 128}" width="146" height="14" rx="4" fill="#1d3329"/></g>`;
+}
+
+function buildWorld() {
+  seed = 11;
+  let fill = '';
+  for (let k = 0; k < X.length - 1; k++) {
+    const a = doorAt(k) + 520, b = X[k + 1] + 200;
+    for (let x = a; x < b; x += 260 + rnd() * 220) {
+      const r = rnd();
+      if (r < .45) fill += house(x, 170 + rnd() * 150, 150 + rnd() * 140);
+      else if (r < .72) fill += tree(x + 60, 180 + rnd() * 120);
+      else fill += lamp(x);
+    }
+  }
+  const dashes = [...Array(Math.ceil(WORLD_W / 160))].map((_, i) => `<rect x="${i * 160}" y="905" width="80" height="8" fill="#EEF3EC" opacity=".35"/>`).join('');
+  const W = WORLD_W;
+  return `<svg viewBox="0 0 ${W} 1000" width="${W}" height="1000">
+    ${fill}
+    ${base(doorAt(0), 'Base Ciudad de la Costa')}${stop1(doorAt(1))}${stop2(doorAt(2))}${stop3(doorAt(3))}${stop4(doorAt(4))}${base(doorAt(5), 'Base')}
+    <rect x="0" y="${WY}" width="${W}" height="40" class="c-walk"/><rect x="0" y="${WY + 40}" width="${W}" height="160" class="c-road"/>${dashes}
+    <g id="crew"></g>
+  </svg>`;
+}
+function skyline(cls, minH, maxH, withWin, sd) {
+  seed = sd; let s = '';
+  for (let x = -40; x < 2400;) {
+    const w = 90 + rnd() * 170, h = minH + rnd() * (maxH - minH);
+    s += `<rect class="${cls}" x="${x}" y="${WY - h}" width="${w}" height="${h + 10}"/>`;
+    if (withWin) { const cols = Math.max(1, Math.floor(w / 46)), rows = Math.max(1, Math.floor(h / 70));
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (rnd() > .55) s += `<rect class="lit" x="${x + 14 + c * 44}" y="${WY - h + 20 + r * 66}" width="16" height="22"/>`; }
+    if (rnd() > .8) s += `<rect class="${cls}" x="${x + w * .4}" y="${WY - h - 60}" width="6" height="60"/>`;
+    x += w + 6 + rnd() * 30;
+  }
+  return `<svg viewBox="0 0 4800 1000" width="4800" height="1000">${s}<g transform="translate(2400 0)">${s}</g></svg>`;
+}
+const farL = $('#farL'), midL = $('#midL'), worldL = $('#worldL');
+farL.innerHTML = skyline('c-far', 160, 470, false, 3);
+midL.innerHTML = skyline('c-mid', 120, 330, true, 5);
+worldL.innerHTML = buildWorld();
+const crew = $('#crew');
+crew.innerHTML = [0, 1].map(i => `<g id="tech${i}"><g class="legs"><path d="M-6 0 L-10 44" stroke="#101412" stroke-width="11" stroke-linecap="round"/><path d="M6 0 L10 44" stroke="#101412" stroke-width="11" stroke-linecap="round"/></g>
+  <rect x="-18" y="-74" width="36" height="80" rx="14" fill="#101412"/><path d="M-18 -40 H18" stroke="#2BD45A" stroke-width="6"/>${i ? '<rect x="-34" y="-70" width="18" height="52" rx="7" fill="#2BD45A"/>' : '<rect x="16" y="-40" width="26" height="18" rx="4" fill="#2a3530"/>'}
+  <circle cy="-92" r="16" fill="#c99872"/><path d="M-17 -98 Q0 -122 17 -98 Z" fill="#101412"/></g>`).join('');
+const techs = [$('#tech0'), $('#tech1')];
+
+/* ---------- Escenas ---------- */
+const stage = $('#stage');
+function mkScene(i, meta, title, lead, text, link, linkText, svg) {
+  const d = document.createElement('div'); d.className = 'scene'; d.id = 'sc' + i;
+  d.innerHTML = `${svg}<div class="card"><div class="meta">${meta}</div><h2>${title}</h2><p class="lead">${lead}</p><p>${text}</p><a href="https://plagas.uy/${link}">${linkText}</a></div>`;
+  stage.insertBefore(d, $('#hud'));
+  return d;
+}
+const SL = 'preserveAspectRatio="xMidYMid meet" viewBox="0 0 1000 1000"';
+
+// 1. Termitas
+let gal = ''; seed = 21;
+const galPaths = [];
+for (let g = 0; g < 7; g++) {
+  let x = 200 + rnd() * 120, y = 340 + rnd() * 320, d = `M${x} ${y}`;
+  for (let s = 0; s < 16; s++) { x += 18 + rnd() * 30; y = clamp(y + (rnd() - .5) * 70, 330, 670); d += ` L${x.toFixed(0)} ${y.toFixed(0)}`; }
+  galPaths.push(d);
+}
+const sc1 = mkScene(1, 'Canelones, 09:40', 'Termitas', 'Detección con tecnología TERMATRAC.',
+  'Las termitas trabajan escondidas dentro de la madera. Las ubicamos con TERMATRAC, encontramos el foco y lo tratamos.',
+  'eliminacion-de-termitas', 'Ver el servicio de termitas',
+  `<svg ${SL}><defs><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6638"/><stop offset="1" stop-color="#6d4426"/></linearGradient>
+    <clipPath id="scanClip"><rect id="scanRect" x="0" y="0" width="0" height="1000"/></clipPath><radialGradient id="glow"><stop offset="0" stop-color="#2BD45A" stop-opacity=".55"/><stop offset="1" stop-color="#2BD45A" stop-opacity="0"/></radialGradient></defs>
+   <rect x="-3000" y="-3000" width="7000" height="7000" fill="#1d140d"/>
+   <rect x="80" y="300" width="840" height="400" fill="url(#wood)"/>
+   ${[...Array(14)].map((_, i) => `<path d="M80 ${320 + i * 28} C300 ${310 + i * 28 + (i % 3) * 8} 600 ${335 + i * 28} 920 ${318 + i * 28}" stroke="#5a361d" stroke-width="2" fill="none" opacity=".55"/>`).join('')}
+   <rect x="80" y="290" width="840" height="14" fill="#4a2c16"/><rect x="80" y="696" width="840" height="14" fill="#4a2c16"/>
+   <g clip-path="url(#scanClip)" id="galG">${galPaths.map(d => `<path d="${d}" stroke="#2a160a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`).join('')}
+     ${galPaths.map(d => `<path class="gl" d="${d}" stroke="#2BD45A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`).join('')}
+     <g id="termites"></g></g>
+   <g id="nest" opacity="0"><circle cx="640" cy="500" r="46" fill="none" stroke="#2BD45A" stroke-width="4"/><circle id="nestFill" cx="640" cy="500" r="46" fill="#2BD45A" opacity="0"/><text id="nestTxt" class="tag" x="640" y="430" text-anchor="middle" fill="#EEF3EC">Foco detectado</text></g>
+   <g id="scanner"><rect x="-2" y="120" width="4" height="600" fill="#2BD45A" opacity=".55"/><ellipse cx="0" cy="500" rx="120" ry="230" fill="url(#glow)"/>
+     <rect x="-60" y="60" width="120" height="150" rx="20" fill="#202826"/><rect x="-46" y="76" width="92" height="70" rx="8" fill="#0d1a12"/>
+     <g id="bars" fill="#2BD45A">${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${-38 + i * 14}" y="120" width="9" height="16"/>`).join('')}</g>
+     <rect x="-14" y="160" width="28" height="34" rx="8" fill="#2BD45A"/></g>
+   <text class="tag" x="80" y="770" fill="#d9b48a" font-size="20">Corte de una viga de madera</text></svg>`);
+const termG = sc1.querySelector('#termites');
+const galEls = [...sc1.querySelectorAll('#galG path.gl')];
+termG.innerHTML = [...Array(18)].map(() => '<ellipse rx="7" ry="4" fill="#f3e6cf"/>').join('');
+const termEls = [...termG.children];
+
+// 2. Hormigas
+const antPathD = 'M110 900 C200 820 160 700 300 660 S520 640 560 520 S500 360 640 330 S760 300 770 270';
+const sc2 = mkScene(2, 'Montevideo, 15:10', 'Hormigas', 'Hormigueros y rutas de acceso.',
+  'Cortar la fila no alcanza. Seguimos el camino hasta el hormiguero y cerramos la ruta por donde entran.',
+  'invasion-de-hormigas', 'Ver el servicio de hormigas',
+  `<svg ${SL}><defs><pattern id="tiles" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="#e8e2d4"/><path d="M0 0H100M0 0V100" stroke="#cfc6b3" stroke-width="3"/></pattern></defs>
+   <rect x="-3000" y="-3000" width="7000" height="7000" fill="url(#tiles)"/>
+   <path d="M-3000 760 L0 760 Q120 780 200 860 Q240 900 300 1000 L320 4000 L-3000 4000 Z" fill="#5d8a46"/><path d="M-3000 820 L0 820 Q90 830 150 900 L180 1000 L190 4000 L-3000 4000 Z" fill="#4b7438"/>
+   <circle cx="110" cy="900" r="34" fill="#6b4a2c"/><circle cx="110" cy="900" r="12" fill="#2d1d10"/>
+   <path d="M556 470 l14 16 l-10 14 l16 12" stroke="#9c9080" stroke-width="4" fill="none"/>
+   <circle cx="790" cy="250" r="78" fill="#fff"/><circle cx="790" cy="250" r="62" fill="#f4f1ea"/><circle cx="790" cy="250" r="44" fill="#fdfbf6"/>
+   <path d="M830 200 L930 110" stroke="#b9b2a4" stroke-width="12" stroke-linecap="round"/>
+   <path id="antPath" d="${antPathD}" fill="none" stroke="none"/>
+   <path id="antTrace" d="${antPathD}" fill="none" stroke="#00963F" stroke-width="6" stroke-dasharray="14 10" opacity=".9"/>
+   <g id="ants" fill="#1c1410" stroke="#1c1410"></g>
+   <g id="entry" opacity="0"><circle cx="560" cy="490" r="40" fill="none" stroke="#00963F" stroke-width="5"/><text class="tag" x="612" y="500" fill="#0F1512">Ruta de acceso</text></g>
+   <g id="hill" opacity="0"><circle id="hillRing" cx="110" cy="900" r="60" fill="none" stroke="#00963F" stroke-width="6"/><text class="tag" x="190" y="960" fill="#0F1512">Hormiguero</text></g></svg>`);
+const antPath = sc2.querySelector('#antPath'), antTrace = sc2.querySelector('#antTrace'), antsG = sc2.querySelector('#ants');
+const antLen = antPath.getTotalLength();
+antTrace.style.strokeDasharray = `${antLen}`;
+antsG.innerHTML = [...Array(44)].map(() => '<use href="#ant"/>').join('');
+const antEls = [...antsG.children];
+
+// 3. Mosquitos
+const sc3 = mkScene(3, 'Maldonado, 19:45', 'Mosquitos', 'Manejo integrado para reducirlos.',
+  'Eliminamos los criaderos de agua estancada y usamos trampas de luz LED UV para bajar la población.',
+  'control-de-mosquitos', 'Ver el servicio de mosquitos',
+  `<svg ${SL}><defs><linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#241a3a"/><stop offset=".55" stop-color="#8a4a6a"/><stop offset="1" stop-color="#f08a4b"/></linearGradient>
+     <radialGradient id="uv"><stop offset="0" stop-color="#b8a2ff" stop-opacity=".9"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient></defs>
+   <rect x="-3000" y="-3000" width="7000" height="7000" fill="url(#dusk)"/><circle cx="760" cy="620" r="70" fill="#ffc98a" opacity=".8"/>
+   <path d="M-3000 700 L0 700 Q250 660 500 690 T1000 680 L4000 680 V4000 H-3000 Z" fill="#1c2b22"/><path d="M-3000 780 L0 780 Q300 750 600 790 T1000 770 L4000 770 V4000 H-3000 Z" fill="#14201a"/>
+   ${[60, 140, 880, 940].map((x, i) => `<path d="M${x} 790 Q${x - 30} 640 ${x - 10} 560 M${x} 790 Q${x + 20} 660 ${x + 50} 600 M${x} 790 Q${x - 5} 700 ${x + 10} 620" stroke="#0e1712" stroke-width="${10 + i}" fill="none" stroke-linecap="round"/>`).join('')}
+   <g id="bucket"><path d="M250 760 L262 860 L338 860 L350 760 Z" fill="#3f6fb0"/><ellipse cx="300" cy="760" rx="50" ry="12" fill="#2e4a6b"/><ellipse id="water1" cx="300" cy="768" rx="44" ry="9" fill="#6f8f4a"/></g>
+   <g id="tire"><ellipse cx="520" cy="850" rx="80" ry="34" fill="#151515"/><ellipse cx="520" cy="846" rx="44" ry="15" fill="#2a2a2a"/><ellipse id="water2" cx="520" cy="848" rx="40" ry="12" fill="#6f8f4a"/></g>
+   <g id="marks" opacity="0"><circle cx="300" cy="800" r="88" fill="none" stroke="#FFC963" stroke-width="5" stroke-dasharray="12 8"/><circle cx="520" cy="846" r="106" fill="none" stroke="#FFC963" stroke-width="5" stroke-dasharray="12 8"/><text id="markTxt" class="tag" x="300" y="680" text-anchor="middle" fill="#FFC963">Criaderos</text></g>
+   <g id="trap"><rect x="736" y="440" width="10" height="360" fill="#0e1712"/><rect x="706" y="380" width="70" height="70" rx="14" fill="#1a1f2b"/><rect id="uvLamp" x="716" y="392" width="50" height="46" rx="8" fill="#3a3550"/><circle id="uvGlow" cx="741" cy="415" r="180" fill="url(#uv)" opacity="0"/></g>
+   <g id="mosqs" fill="none" stroke="#120d18"></g></svg>`);
+const mosqG = sc3.querySelector('#mosqs');
+seed = 33;
+const MQ = [...Array(70)].map(() => ({ x: 120 + rnd() * 760, y: 200 + rnd() * 520, a: rnd() * 6.28, f: .6 + rnd() * 1.4, r: 10 + rnd() * 26, k: rnd() }));
+mosqG.innerHTML = MQ.map(() => '<use href="#mosq"/>').join('');
+const mqEls = [...mosqG.children];
+
+// 4. Roedores, urgencia
+const sc4 = mkScene(4, 'Montevideo, 03:12', 'Urgencias 24 horas', 'Ratas y ratones, con cebado seguro.',
+  'Cuando la plaga no espera, nosotros tampoco. Hay un móvil disponible, no una lista de espera.',
+  'eliminacion-de-roedores', 'Ver el servicio de roedores',
+  `<svg ${SL}><defs><radialGradient id="torch" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fffbe6" stop-opacity=".5"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+     <pattern id="brk" width="90" height="60" patternUnits="userSpaceOnUse"><rect width="90" height="60" fill="#0b1013"/><rect x="3" y="2" width="84" height="25" fill="#1c1416"/><rect x="-42" y="32" width="84" height="25" fill="#1c1416"/><rect x="48" y="32" width="84" height="25" fill="#1c1416"/></pattern></defs>
+   <rect x="-3000" y="-3000" width="7000" height="7000" fill="url(#brk)"/>
+   <rect x="-3000" y="780" width="7000" height="3000" fill="#101618"/>
+   <rect x="640" y="430" width="200" height="350" fill="#3a2a16"/><rect x="652" y="442" width="176" height="338" fill="#f0b452"/><path d="M652 780 L560 1000 L960 1000 L828 780 Z" fill="#f0b452" opacity=".14"/>
+   <rect x="120" y="610" width="300" height="170" rx="10" fill="#243a2e"/><rect x="110" y="598" width="320" height="22" rx="6" fill="#1a2a21"/>
+   <g id="baits">${[180, 470, 900].map((x, i) => `<g class="bait" transform="translate(${x} 780)" opacity="0"><rect x="-38" y="-46" width="76" height="46" rx="8" fill="#151a18"/><rect x="-30" y="-40" width="60" height="12" rx="3" fill="#2BD45A"/><path d="M-10 -6 a10 10 0 0 1 20 0 Z" fill="#000"/></g>`).join('')}</g>
+   <g id="rats" fill="#5a5f66" stroke="#5a5f66"><use href="#rat"/><use href="#rat"/><use href="#rat"/><use href="#rat"/></g>
+   <path id="beamT" d="M0 0 L700 -180 L700 180 Z" fill="url(#torch)" opacity=".8"/></svg>`);
+const ratEls = [...sc4.querySelectorAll('#rats use')], baitEls = [...sc4.querySelectorAll('.bait')], beamT = sc4.querySelector('#beamT');
+const scenes = [sc1, sc2, sc3, sc4];
+// Encuadre: cada escena tiene una zona que siempre tiene que verse, fuera de la tarjeta de texto
+const FOCUS = [[60, 40, 940, 790], [40, 150, 960, 980], [120, 180, 900, 900], [60, 380, 960, 880]];
+const SCENE_INK = ['#EEF3EC', '#0F1512', '#EEF3EC', '#EEF3EC'];
+function fitScene(i) {
+  const sc = scenes[i], sv = sc.querySelector('svg'), card = sc.querySelector('.card');
+  const W = innerWidth, H = stage.clientHeight, bar = parseFloat(getComputedStyle($('.ground')).height) || 0;
+  let sx0, sy0, sx1, sy1;
+  if (W < 960) { sx0 = 12; sy0 = 172; sx1 = W - 12; sy1 = H - bar - card.offsetHeight - 30; }
+  else { sx0 = card.getBoundingClientRect().right + 30 || 560; sy0 = 160; sx1 = W - 40; sy1 = H - 30; }
+  const [fx0, fy0, fx1, fy1] = FOCUS[i];
+  const k = Math.min((sx1 - sx0) / (fx1 - fx0), (sy1 - sy0) / (fy1 - fy0));
+  const cx = (fx0 + fx1) / 2, cy = (fy0 + fy1) / 2, scx = (sx0 + sx1) / 2, scy = (sy0 + sy1) / 2;
+  sv.setAttribute('viewBox', `${(cx - scx / k).toFixed(1)} ${(cy - scy / k).toFixed(1)} ${(W / k).toFixed(1)} ${(H / k).toFixed(1)}`);
+}
+
+/* ---------- Guion ---------- */
+const CAPS = [
+  ['Salimos de la base de Ciudad de la Costa.', 'La base principal está en Solymar. Desde ahí la flota cubre Montevideo, Canelones y Maldonado.'],
+  ['Una sola especialidad: control de plagas.', 'Más de 25 años haciendo solo esto, con protocolos certificados ISO 9001:2015.'],
+  ['Habilitados por el MSP y las 3 Intendencias.', 'Montevideo, Canelones y Maldonado. Bases propias para llegar rápido.'],
+  ['Cae la noche. La flota sigue en la calle.', 'Atendemos urgencias las 24 horas.'],
+  ['De vuelta en la base.', '24 móviles propios, ninguno tercerizado. Mañana salimos otra vez.'],
+];
+$('#caps').innerHTML = CAPS.map(([a, b]) => `<div class="cap">${a}<small>${b}</small></div>`).join('');
+const capEls = [...document.querySelectorAll('.cap')];
+
+const hm = (h, m) => h * 60 + m;
+const SEG = [
+  { k: 'intro', len: .7, clock: [hm(9, 15), hm(9, 20)], where: 'Base Ciudad de la Costa' },
+  { k: 'drive', i: 0, len: 1.3, clock: [hm(9, 20), hm(9, 40)], where: 'En camino a Canelones' },
+  { k: 'visit', i: 0, len: 2.4, clock: [hm(9, 40), hm(10, 25)], where: 'Solymar, Canelones' },
+  { k: 'drive', i: 1, len: 1.3, clock: [hm(10, 25), hm(15, 10)], where: 'En camino a Montevideo' },
+  { k: 'visit', i: 1, len: 2.4, clock: [hm(15, 10), hm(15, 55)], where: 'Pocitos, Montevideo' },
+  { k: 'drive', i: 2, len: 1.3, clock: [hm(15, 55), hm(19, 45)], where: 'En camino a Maldonado' },
+  { k: 'visit', i: 2, len: 2.4, clock: [hm(19, 45), hm(20, 25)], where: 'Punta del Este, Maldonado' },
+  { k: 'drive', i: 3, len: 1.6, clock: [hm(20, 25), hm(27, 12)], where: 'Urgencia en Montevideo' },
+  { k: 'visit', i: 3, len: 2.4, clock: [hm(27, 12), hm(27, 55)], where: 'Ciudad Vieja, Montevideo' },
+  { k: 'drive', i: 4, len: 1.5, clock: [hm(27, 55), hm(30, 30)], where: 'Volviendo a la base' },
+  { k: 'outro', len: .6, clock: [hm(30, 30), hm(30, 35)], where: 'Base Ciudad de la Costa' },
+];
+let acc = 0; SEG.forEach(s => { s.a = acc; acc += s.len; }); const TOTAL = acc;
+const ride = $('#recorrido');
+ride.style.height = `calc(${TOTAL * 100}svh + 100svh)`;
+
+// Cielo según la hora
+const SKY = [
+  [0, '#050a08', '#0f1c15', '#0d1712', '#16221b', '#141c18', '#232b27', 1, '#ffcf73'],
+  [5.5, '#0b1512', '#1a2a22', '#101a15', '#18241d', '#161e1a', '#262e2a', .95, '#ffcf73'],
+  [6.6, '#5f7f82', '#f0c08c', '#3e544b', '#2a3a32', '#2a302d', '#3a423e', .35, '#ffcf73'],
+  [8, '#bcd6cc', '#e6efe6', '#8fa89c', '#3d5248', '#2b312e', '#4a524d', 0, '#2b3b33'],
+  [16.5, '#b5d1c6', '#ebeee0', '#8fa89c', '#3d5248', '#2b312e', '#4a524d', 0, '#2b3b33'],
+  [18.8, '#3c4f62', '#f0a467', '#4b5a57', '#2a3530', '#262b29', '#3a403d', .45, '#ffcf73'],
+  [20.3, '#101a2a', '#2c3550', '#1f2a2c', '#1a2420', '#1c2220', '#2c3430', .9, '#ffcf73'],
+  [22, '#050a08', '#0f1c15', '#0d1712', '#16221b', '#141c18', '#232b27', 1, '#ffcf73'],
+  [24, '#050a08', '#0f1c15', '#0d1712', '#16221b', '#141c18', '#232b27', 1, '#ffcf73'],
+];
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], t))).join(',')})`; };
+function skyAt(hour) {
+  hour = ((hour % 24) + 24) % 24;
+  let i = 0; while (i < SKY.length - 2 && SKY[i + 1][0] <= hour) i++;
+  const A = SKY[i], B = SKY[i + 1], t = clamp((hour - A[0]) / (B[0] - A[0]));
+  const keys = ['--sky1', '--sky2', '--far', '--mid', '--road', '--walk'];
+  const st = document.documentElement.style;
+  keys.forEach((k, j) => st.setProperty(k, mix(A[j + 1], B[j + 1], t)));
+  const win = lerp(A[7], B[7], t);
+  st.setProperty('--winop', win.toFixed(3));
+  st.setProperty('--winfill', mix(A[8], B[8], t));
+  st.setProperty('--beam', clamp(win * 1.1).toFixed(3));
+  const L = hex(A[2]).reduce((s, v, j) => s + v * [.2126, .7152, .0722][j], 0) / 255 * (1 - t) + hex(B[2]).reduce((s, v, j) => s + v * [.2126, .7152, .0722][j], 0) / 255 * t;
+  st.setProperty('--ink', L > .5 ? '#0F1512' : '#EEF3EC');
+  st.setProperty('--bld', L > .5 ? '#1a2620' : '#1b2721');
+}
+
+/* ---------- Medidas ---------- */
+let vw, vh, s, carL, barPx;
+function measure() {
+  vw = innerWidth; vh = stage.clientHeight;
+  barPx = parseFloat(getComputedStyle($('.ground')).height) || 0;
+  s = Math.min((vh - barPx) * (vw < 960 ? 1 : .7) / 1000, vw / 1100);
+  carL = vw < 960 ? vw * .06 : vw * .14;
+  for (const L of [farL, midL, worldL]) {
+    L.style.height = (1000 * s) + 'px';
+    const sv = L.firstElementChild, vbw = +sv.getAttribute('width');
+    sv.style.width = (vbw * s) + 'px'; sv.style.height = (1000 * s) + 'px';
+  }
+  scenes.forEach((sc, i) => fitScene(i));
+  car.style.width = (640 * s) + 'px'; car.style.height = (250 * s) + 'px';
+  car.style.left = (carL - 40 * s) + 'px';
+  car.style.bottom = `calc(var(--bar) + ${(1000 - 965) * s}px)`;
+  const sp = $('#speed'); sp.innerHTML = [...Array(14)].map((_, i) => `<i style="top:${(i * 37) % 100}%;left:${(i * 53) % 90}%;width:${60 + (i * 29) % 140}px"></i>`).join('');
+}
+measure(); addEventListener('resize', () => { measure(); target = readScroll(); });
+document.fonts && document.fonts.ready.then(measure);
+
+/* ---------- Bucle ---------- */
+const readScroll = () => {
+  const r = ride.getBoundingClientRect();
+  return clamp(-r.top / (ride.offsetHeight - vh)) * TOTAL;
+};
+let target = readScroll(), cur = target, lastX = X[0], vel = 0, lastT = performance.now();
+addEventListener('scroll', () => { target = readScroll(); }, { passive: true });
+
+const hud = $('#hud'), clockEl = $('#clock'), whereEl = $('#where'), stopsEl = [...document.querySelectorAll('#stops li')];
+const hero = $('#hero'), cue = $('#cue'), callEl = $('#call'), speedEl = $('#speed');
+const fmt = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+
+function frame(now) {
+  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+  cur = RM ? target : cur + (target - cur) * (1 - Math.exp(-dt * 7));
+  if (Math.abs(target - cur) < 1e-4) cur = target;
+  const u = cur;
+  let si = SEG.findIndex(sg => u < sg.a + sg.len); if (si < 0) si = SEG.length - 1;
+  const sg = SEG[si], t = clamp((u - sg.a) / sg.len);
+
+  // posición del auto
+  let x;
+  if (sg.k === 'intro') x = X[0];
+  else if (sg.k === 'drive') x = lerp(X[sg.i], X[sg.i + 1], ease(t));
+  else if (sg.k === 'visit') x = X[sg.i + 1];
+  else x = X[5];
+  const v = (x - lastX) / Math.max(dt, .001); lastX = x;
+  vel = lerp(vel, v, .2);
+  const speed = clamp(Math.abs(vel) / 2600);
+
+  worldL.style.transform = `translate3d(${(carL - x * s).toFixed(1)}px,0,0)`;
+  midL.style.transform = `translate3d(${(-((x * .5) % 2400) * s).toFixed(1)}px,0,0)`;
+  farL.style.transform = `translate3d(${(-((x * .2) % 2400) * s).toFixed(1)}px,0,0)`;
+  const rot = (x / (2 * Math.PI * 52)) * 360;
+  wheels.forEach((w, i) => w.setAttribute('transform', `translate(${i ? 400 : 120} 173) rotate(${rot.toFixed(1)})`));
+  const bob = Math.sin(now / 90) * speed * 2.2;
+  car.style.transform = `translateY(${bob.toFixed(2)}px) rotate(${(-speed * 1.2).toFixed(2)}deg)`;
+  speedEl.style.opacity = (sg.k === 'drive' ? speed * (sg.i === 3 ? 1 : .55) : 0).toFixed(2);
+  speedEl.style.transform = `translateX(${(-(x * s * .6) % 300).toFixed(1)}px)`;
+
+  // reloj y cielo
+  const minutes = lerp(sg.clock[0], sg.clock[1], sg.k === 'drive' ? ease(t) : t);
+  clockEl.textContent = fmt(minutes);
+  whereEl.textContent = sg.where;
+  skyAt(minutes / 60);
+  stopsEl.forEach((li, i) => { const vi = SEG.findIndex(q => q.k === 'visit' && q.i === i); li.className = si === vi ? 'on' : si > vi ? 'done' : ''; });
+
+  // portada
+  const heroOut = sg.k === 'intro' ? 0 : sg.k === 'drive' && sg.i === 0 ? sstep(0, .35, t) : 1;
+  hero.style.opacity = (1 - heroOut).toFixed(3);
+  hero.style.transform = `translate3d(${(-heroOut * 60).toFixed(1)}px,${(-heroOut * 20).toFixed(1)}px,0)`;
+  hero.style.visibility = heroOut >= 1 ? 'hidden' : 'visible';
+  hud.style.opacity = (sg.k === 'intro' ? 0 : sg.k === 'drive' && sg.i === 0 ? sstep(.2, .5, t) : 1).toFixed(3);
+  cue.style.opacity = u < .15 ? 1 : 0;
+
+  // textos en ruta
+  capEls.forEach((c, i) => {
+    let o = 0, dx = 0;
+    if (sg.k === 'drive' && sg.i === i) { o = sstep(.18, .38, t) * (1 - sstep(.78, .95, t)); dx = (1 - t) * 50 - 25; }
+    if (sg.k === 'outro' && i === 4) { o = 1; dx = 0; }
+    if (i === 4 && sg.k === 'drive' && sg.i === 4) o = sstep(.4, .7, t);
+    c.style.opacity = o.toFixed(3);
+    c.style.transform = `translate3d(${dx.toFixed(1)}px,0,0) skewX(${(-speed * 8).toFixed(2)}deg)`;
+    c.style.fontVariationSettings = `'wdth' ${(125 - speed * 30).toFixed(0)}`;
+  });
+  // llamada de urgencia
+  const callO = sg.k === 'drive' && sg.i === 3 ? sstep(.3, .42, t) * (1 - sstep(.85, .98, t)) : 0;
+  callEl.style.opacity = callO.toFixed(3);
+  callEl.style.transform = `translateY(${((1 - callO) * -12).toFixed(1)}px)`;
+  if (sg.k === 'drive' && sg.i === 3) capEls[3].style.opacity = (sstep(.08, .2, t) * (1 - sstep(.28, .36, t))).toFixed(3);
+
+  // equipo caminando
+  techs.forEach((tg, j) => {
+    let tx = x + 420 + j * 50, vis = 0, walk = 0;
+    if (sg.k === 'visit') {
+      const out = sstep(0, .1, t), back = sstep(.92, 1, t);
+      const p = out * (1 - back);
+      tx = lerp(x + 420 + j * 50, doorAt(sg.i + 1) - 30 + j * 40, p);
+      vis = t < .005 || t > .995 ? 0 : 1;
+      walk = (t < .1 || t > .92) ? 1 : 0;
+      if (t > .16 && t < .86) vis = 0;
+    }
+    const leg = Math.sin(now / 110 + j) * 22 * walk * (RM ? 0 : 1);
+    tg.setAttribute('transform', `translate(${tx.toFixed(1)} ${WY + 4})`);
+    tg.style.opacity = vis;
+    const legs = tg.querySelector('.legs').children;
+    legs[0].setAttribute('transform', `rotate(${leg.toFixed(1)})`); legs[1].setAttribute('transform', `rotate(${(-leg).toFixed(1)})`);
+  });
+
+  // escenas
+  let hudInk = '';
+  if (sg.k === 'visit') { const op = sstep(.08, .2, t) * (1 - sstep(.82, .94, t)); if (op > .55) hudInk = SCENE_INK[sg.i]; }
+  hud.style.color = hudInk;
+  scenes.forEach((sc, i) => {
+    if (!(sg.k === 'visit' && sg.i === i)) { sc.style.visibility = 'hidden'; sc.querySelector('.card').classList.remove('in'); return; }
+    const open = sstep(.08, .2, t) * (1 - sstep(.82, .94, t));
+    const dx = carL + (doorAt(i + 1) - x) * s, dy = vh - barPx - (1000 - (WY - 90)) * s;
+    const R = Math.hypot(Math.max(dx, vw - dx), Math.max(dy, vh - dy)) * 1.02;
+    sc.style.visibility = open > 0 ? 'visible' : 'hidden';
+    sc.style.clipPath = `circle(${(open * R).toFixed(1)}px at ${dx.toFixed(1)}px ${dy.toFixed(1)}px)`;
+    const card = sc.querySelector('.card');
+    const co = sstep(.16, .26, t) * (1 - sstep(.78, .86, t));
+    card.style.opacity = co.toFixed(3);
+    card.classList.toggle('in', co > .5);
+    if (vw < 960) card.style.transform = `translateY(${((1 - co) * 16).toFixed(1)}px)`;
+    else card.style.transform = `translateY(calc(-50% + ${((1 - co) * 16).toFixed(1)}px))`;
+    const lt = clamp((t - .18) / .62);
+    SCN[i](lt, RM ? 0 : now / 1000);
+  });
+  requestAnimationFrame(frame);
+}
+
+/* ---------- Animación de cada escena (lt: avance 0..1, tm: tiempo) ---------- */
+const scanRect = sc1.querySelector('#scanRect'), scanner = sc1.querySelector('#scanner'), nest = sc1.querySelector('#nest'), nestFill = sc1.querySelector('#nestFill'), nestTxt = sc1.querySelector('#nestTxt'), bars = [...sc1.querySelectorAll('#bars rect')];
+const SCN = [
+  (lt, tm) => {
+    const sx = lerp(60, 940, ease(sstep(.02, .62, lt)));
+    scanRect.setAttribute('width', sx);
+    scanner.setAttribute('transform', `translate(${sx} 0)`);
+    scanner.style.opacity = 1 - sstep(.62, .72, lt);
+    const near = Math.exp(-Math.pow((sx - 640) / 140, 2));
+    bars.forEach((b, i) => { const h = 6 + (i / 5) * 40 * near + Math.sin(tm * 9 + i) * 3; b.setAttribute('height', h.toFixed(1)); b.setAttribute('y', (140 - h).toFixed(1)); });
+    nest.setAttribute('opacity', sstep(.42, .5, lt));
+    const treated = sstep(.7, .85, lt);
+    nestFill.setAttribute('opacity', (treated * .45).toFixed(2));
+    nestTxt.textContent = treated > .5 ? 'Foco tratado' : 'Foco detectado';
+    galEls.forEach(g => g.setAttribute('opacity', (1 - treated * .85).toFixed(2)));
+    termEls.forEach((e, j) => {
+      const g = galEls[j % galEls.length], L = g.getTotalLength();
+      const p = g.getPointAtLength(((tm * 40 + j * 97) % L));
+      e.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+      e.setAttribute('opacity', (1 - treated).toFixed(2));
+    });
+  },
+  (lt, tm) => {
+    const trace = sstep(.1, .5, lt);
+    antTrace.style.strokeDasharray = `${antLen}`;
+    antTrace.style.strokeDashoffset = `${(-(1 - trace) * antLen).toFixed(1)}`;
+    antTrace.setAttribute('opacity', (trace > 0 ? .9 : 0) * (1 - sstep(.85, 1, lt)));
+    sc2.querySelector('#entry').setAttribute('opacity', sstep(.3, .38, lt));
+    sc2.querySelector('#hill').setAttribute('opacity', sstep(.48, .56, lt));
+    sc2.querySelector('#hillRing').setAttribute('fill', lt > .7 ? 'rgba(0,150,63,.35)' : 'none');
+    const keep = 1 - sstep(.62, .92, lt);
+    antEls.forEach((a, j) => {
+      const f = ((j / antEls.length) + tm * .035) % 1;
+      const d = f * antLen, p = antPath.getPointAtLength(d), q = antPath.getPointAtLength(Math.min(antLen, d + 2));
+      const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+      const side = ((j * 37) % 11 - 5) * 1.6;
+      a.setAttribute('transform', `translate(${p.x.toFixed(1)} ${(p.y + side).toFixed(1)}) rotate(${ang.toFixed(0)}) scale(1.7)`);
+      a.setAttribute('opacity', (j / antEls.length) < keep ? 1 : 0);
+    });
+  },
+  (lt, tm) => {
+    const mark = sstep(.08, .18, lt), empty = sstep(.24, .4, lt), uv = sstep(.4, .5, lt);
+    sc3.querySelector('#marks').setAttribute('opacity', (mark * (1 - sstep(.45, .55, lt))).toFixed(2));
+    sc3.querySelector('#water1').setAttribute('ry', (9 * (1 - empty)).toFixed(1));
+    sc3.querySelector('#water2').setAttribute('ry', (12 * (1 - empty)).toFixed(1));
+    sc3.querySelector('#bucket').setAttribute('transform', `rotate(${(empty * 70).toFixed(1)} 350 860)`);
+    sc3.querySelector('#uvGlow').setAttribute('opacity', (uv * (.75 + Math.sin(tm * 4) * .12)).toFixed(2));
+    sc3.querySelector('#uvLamp').setAttribute('fill', uv > .5 ? '#c7b6ff' : '#3a3550');
+    const keep = 1 - sstep(.48, .95, lt) * .82;
+    MQ.forEach((m, j) => {
+      const el = mqEls[j];
+      let px = m.x + Math.cos(tm * m.f + m.a) * m.r + Math.sin(tm * 2.3 * m.f + j) * 6;
+      let py = m.y + Math.sin(tm * m.f * 1.3 + m.a) * m.r * .7;
+      const pull = uv * sstep(0, 1, (1 - keep) * 1.4 - m.k * .4);
+      px = lerp(px, 741, pull * .9); py = lerp(py, 415, pull * .9);
+      el.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(1.5)`);
+      el.setAttribute('opacity', m.k < keep ? 1 : 0);
+    });
+  },
+  (lt, tm) => {
+    baitEls.forEach((b, j) => b.setAttribute('opacity', sstep(.12 + j * .08, .2 + j * .08, lt)));
+    const flee = sstep(.45, .85, lt);
+    const base = [[300, 770], [560, 790], [760, 800], [880, 770]];
+    ratEls.forEach((r, j) => {
+      const wig = Math.sin(tm * 6 + j * 2) * 6;
+      const x0 = base[j][0] + wig, x1 = -220 - j * 60;
+      const px = lerp(x0, x1, ease(flee));
+      r.setAttribute('transform', `translate(${px.toFixed(1)} ${base[j][1]}) scale(${j % 2 ? -1.1 : -1.3} 1.3)`);
+    });
+    const a = Math.sin(tm * .8) * 14 - 4;
+    beamT.setAttribute('transform', `translate(-40 820) rotate(${(a - 8).toFixed(1)})`);
+    beamT.setAttribute('opacity', (.55 + sstep(.1, .3, lt) * .3).toFixed(2));
+  },
+];
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
