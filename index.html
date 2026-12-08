@@ -31,26 +31,105 @@ img{max-width:100%;display:block}
 .skip:focus{left:8px}
 
 /* ---------- Cabecera ---------- */
-.top{position:fixed;inset:12px 12px auto;z-index:50;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 18px;
-  background:rgba(15,21,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;border:1px solid rgba(238,243,236,.08)}
+.top{position:fixed;left:10px;right:10px;top:10px;z-index:80;display:flex;align-items:center;gap:8px;height:56px;padding:0 6px 0 18px;
+  background:rgba(15,21,18,.74);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-radius:99px;border:1px solid rgba(238,243,236,.1);
+  transition:background .5s,border-color .5s}
+.top .brand{text-decoration:none;margin-right:auto;display:flex;align-items:center;height:100%}
+.top .tel{display:none;text-decoration:none;font-weight:650;font-size:14.5px;color:#cfe0d6;padding:0 10px;white-space:nowrap}
+.top .tel:hover{color:#fff}
+.hdr-cta{display:none;text-decoration:none;font-weight:750;font-size:14.5px;background:var(--verde);color:var(--asfalto);height:44px;align-items:center;padding:0 18px;border-radius:99px;white-space:nowrap;transition:transform .2s}
+.hdr-cta:hover{transform:translateY(-1px)}
+.burger{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 14px;border-radius:99px;background:rgba(238,243,236,.08);color:var(--hueso);font-weight:700;font-size:14.5px;transition:background .3s}
+.burger:hover{background:rgba(238,243,236,.14)}
+.burger:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.burger .bl{position:relative;width:18px;height:12px}
+.burger .bl i{position:absolute;left:0;height:2px;border-radius:2px;background:currentColor;transition:transform .45s cubic-bezier(.7,0,.2,1),top .45s cubic-bezier(.7,0,.2,1),width .45s}
+.burger .bl i:first-child{top:1px;width:18px}
+.burger .bl i:last-child{top:9px;width:12px}
+.burger .bt{display:grid;overflow:hidden;height:1.2em;line-height:1.2}
+.burger .bt span{grid-area:1/1;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.burger .bt span+span{transform:translateY(110%)}
+.is-menu .burger{background:var(--verde);color:var(--asfalto)}
+.is-menu .burger .bl i:first-child{top:5px;transform:rotate(45deg)}
+.is-menu .burger .bl i:last-child{top:5px;width:18px;transform:rotate(-45deg)}
+.is-menu .burger .bt span:first-child{transform:translateY(-110%)}
+.is-menu .burger .bt span+span{transform:none}
+.is-menu .top{background:rgba(15,21,18,0);border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+@media (min-width:960px){
+  .top{left:50%;right:auto;transform:translateX(-50%);top:16px;width:min(1180px,100% - 48px);height:62px}
+  .top .tel{display:inline}
+  .hdr-cta{display:inline-flex}
+  .top .tel{margin-left:auto}
+  .top .brand{margin-right:0}
+}
+
+/* ---------- Menú ---------- */
+.menu{position:fixed;inset:0;z-index:75;background:radial-gradient(120% 70% at 100% 0%,#17352a 0%,var(--asfalto) 55%);color:var(--hueso);
+  clip-path:circle(0px at var(--mx,calc(100% - 50px)) var(--my,38px));visibility:hidden;transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s;overflow-y:auto;overscroll-behavior:contain}
+.is-menu .menu{clip-path:circle(150vmax at var(--mx,calc(100% - 50px)) var(--my,38px));visibility:visible;transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s}
+.menu-in{min-height:100%;display:flex;flex-direction:column;padding:92px 24px calc(28px + env(safe-area-inset-bottom));width:min(1180px,100%);margin-inline:auto}
+.menu ul{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:center}
+.menu li{overflow:hidden;border-bottom:1px solid rgba(238,243,236,.09)}
+.menu li a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 2px 11px;text-decoration:none;transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.menu li a .n{font-variation-settings:'wdth' 100;font-weight:820;font-size:clamp(34px,9.6vw,92px);line-height:1;letter-spacing:-.03em;transition:font-variation-settings .5s cubic-bezier(.2,.8,.2,1),color .3s}
+.menu li a small{font-size:13px;color:var(--gris);line-height:1.3;transition:color .3s}
+@media (max-width:959px){.menu li a{flex-direction:column;align-items:flex-start;gap:5px}}
+.menu li a:hover .n,.menu li a:focus-visible .n{font-variation-settings:'wdth' 125;color:var(--verde)}
+.menu li a:hover small{color:var(--hueso)}
+.menu li a:focus-visible{outline:none}
+.is-menu .menu li a{transform:none}
+.menu-foot{display:grid;gap:16px;margin-top:26px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.is-menu .menu-foot{opacity:1;transform:none;transition-delay:.45s}
+.menu-foot .btn{justify-content:center;padding:17px 20px;font-size:17px;border-radius:99px}
+.menu-foot .row{display:flex;gap:10px}
+.menu-foot .row a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:13px;border-radius:99px;border:1px solid rgba(238,243,236,.18)}
+.menu-foot .row svg{width:17px;height:17px}
+.menu-foot p{font-size:13px;color:var(--gris);display:flex;align-items:center;gap:8px}
+.menu-foot p i{width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 0 rgba(43,212,90,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(43,212,90,0)}100%{box-shadow:0 0 0 0 rgba(43,212,90,0)}}
+@media (max-height:700px){.menu li a small{display:none}.menu li a .n{font-size:clamp(30px,8.4vw,60px)}.menu li a{padding:9px 2px 8px}.menu-in{padding-top:80px}}
+@media (min-width:960px){
+  .menu-in{flex-direction:row;align-items:center;gap:64px;padding:120px 48px 56px}
+  .menu ul{flex:1.4}
+  .menu li a{padding:14px 4px 13px}
+  .menu li a .n{font-size:max(40px,min(5vw,8.2vh));flex:none}
+  .menu li a small{font-size:15px;text-align:right;flex:0 1 24ch;min-width:16ch}
+  .menu-foot{flex:0 0 360px;margin-top:0;align-content:center}
+  .menu-foot .row a{white-space:nowrap}
+}
+html.lock{overflow:hidden}
+
+/* ---------- Carga ---------- */
+.pre{position:fixed;inset:0;z-index:200;pointer-events:none}
+.pre .pp{position:absolute;left:0;right:0;height:50.5%;background:var(--asfalto);transition:transform .85s cubic-bezier(.76,0,.18,1)}
+.pre .pt{top:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.pre .pb{bottom:0;display:flex;flex-direction:column;align-items:center}
+.pre .wmx{display:inline-grid;grid-template-columns:auto auto;align-items:end;column-gap:6px;line-height:1;margin-bottom:26px}
+.pre .wmx small{grid-column:1/-1;font-size:13px;font-weight:700;color:#cfe0d6;margin-bottom:4px;opacity:0;transition:opacity .5s .5s}
+.pre .wmx .m{overflow:hidden;display:block;padding-bottom:4px}
+.pre .wmx b,.pre .wmx i{display:block;font-weight:900;transform:translateY(105%);transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.pre .wmx b{font-size:clamp(52px,13vw,96px);letter-spacing:-.04em;color:#fff;transition-delay:.25s}
+.pre .wmx i{font-style:normal;font-size:clamp(30px,7.4vw,54px);color:var(--verde);margin-bottom:6px;transition-delay:.42s}
+.pre .pcar{width:clamp(120px,30vw,190px);transform:translateX(-70vw);transition:transform .9s cubic-bezier(.15,.7,.2,1)}
+.pre .pcar svg{display:block;width:100%;height:auto}
+.pre .road{width:min(560px,78vw);height:3px;background:var(--verde);border-radius:3px;transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.15,.7,.2,1)}
+.pre .tag{margin-top:20px;font-size:13.5px;color:var(--gris);opacity:0;transition:opacity .5s .55s}
+.pre.go .wmx b,.pre.go .wmx i,.pre.go .pcar{transform:none}
+.pre.go .road{transform:scaleX(1)}
+.pre.go .wmx small,.pre.go .tag{opacity:1}
+.pre.out .pt{transform:translateY(-101%)}
+.pre.out .pb{transform:translateY(101%)}
+.pre.out .pcar{transform:translateX(80vw);transition:transform .8s cubic-bezier(.6,0,.8,.4)}
+.pre.done{display:none}
+.pre{animation:preSafe 0s 5s forwards}
+@keyframes preSafe{to{visibility:hidden}}
 .wm{display:inline-grid;grid-template-columns:auto auto;align-items:end;column-gap:3px;line-height:1;color:#fff;text-decoration:none}
 .wm small{grid-column:1/-1;font-size:9px;font-weight:700;letter-spacing:.02em;color:#cfe0d6;margin-bottom:1px}
 .wm b{font-variation-settings:'wdth' 100;font-weight:900;font-size:25px;letter-spacing:-.03em}
 .wm i{font-style:normal;font-weight:900;font-size:15px;color:var(--verde);margin-bottom:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.fleet-art{grid-column:1/-1;border-radius:16px;background:linear-gradient(#1e2a24,#121815);padding:18px 10px 8px}
+.fleet-art{border-radius:16px;background:linear-gradient(#1e2a24,#121815);padding:18px 10px 8px}
 .fleet-art svg{display:block;width:100%;height:auto}
-.top nav{display:none;gap:22px;margin-left:auto;font-size:15px}
-.top nav a{text-decoration:none;opacity:.82}
-.top nav a:hover{opacity:1;color:var(--verde)}
-.top .cta{margin-left:auto;background:var(--verde);color:var(--asfalto);text-decoration:none;font-weight:750;padding:11px 16px;border-radius:12px;font-size:15px;white-space:nowrap}
-.top .tel{display:none;text-decoration:none;font-weight:700;font-size:15px;color:var(--verde);white-space:nowrap}
-@media (min-width:960px){
-  .top{inset:16px 24px auto}
-  .top nav{display:flex}
-  .top .cta{margin-left:0}
-  .top .tel{display:inline}
-}
 
 /* ---------- Recorrido ---------- */
 .ride{position:relative}
@@ -141,17 +220,28 @@ section.blk{padding:96px 0}
 .blk .intro{margin-top:16px;max-width:58ch;color:#c8d4cc;font-size:17px}
 
 .fleet{background:var(--asfalto)}
-.fleet .grid{display:grid;gap:28px;margin-top:40px}
-.big24{font-variation-settings:'wdth' 62;font-weight:900;font-size:clamp(160px,38vw,340px);line-height:.8;color:var(--verde);letter-spacing:-.03em}
-.fleet .photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fleet .photos img{border-radius:16px;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;background:var(--carbon)}
-.fleet .photos img:first-child{grid-column:1/-1;aspect-ratio:2.2/1}
-.fleet figcaption{font-size:13px;color:var(--gris);margin-top:8px}
-.fleet .facts{display:grid;gap:22px;margin-top:8px}
+.gallery{margin-top:40px}
+.fleet .photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fleet .photos::-webkit-scrollbar{display:none}
+.fleet .photos::after{content:"";flex:0 0 10px}
+.fleet .photos img{flex:none;width:82%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;scroll-snap-align:start;background:var(--carbon)}
+.fleet .photos img:nth-child(n+2){aspect-ratio:4/5}
+.fleet figcaption{font-size:13px;color:var(--gris);margin-top:12px}
+.fgrid{display:grid;gap:28px;margin-top:56px}
+.big24{font-variation-settings:'wdth' 62;font-weight:900;font-size:clamp(160px,38vw,300px);line-height:.8;color:var(--verde);letter-spacing:-.03em}
+.fleet .facts{display:grid;gap:22px}
 .fleet .facts h3{font-size:19px;font-weight:750}
 .fleet .facts p{color:#c8d4cc;font-size:16px;margin-top:4px}
-@media (min-width:960px){.fleet .grid{grid-template-columns:0.9fr 1.1fr;align-items:start}}
-
+.fleet-art{flex:none;width:100%;grid-column:1/-1;grid-row:1/-1}
+@media (min-width:960px){
+  .fleet .photos{width:min(1180px,100% - 48px);margin-inline:auto;padding:0;overflow:visible;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));height:min(76vh,680px)}
+  .fleet .photos img{width:100%;height:100%;min-height:0;aspect-ratio:auto!important;border-radius:20px}
+  .fleet .photos img:first-child{grid-row:1/3}
+  .fleet .photos img:last-child{grid-column:2/4}
+  .fleet .photos img:nth-child(4){display:none}
+  .fgrid{grid-template-columns:.8fr 1.2fr;align-items:center}
+  .fleet .facts{grid-template-columns:1fr 1fr;gap:30px 40px}
+}
 .svc{background:var(--hueso);color:var(--asfalto)}
 .svc .intro{color:#3e4a43}
 .svc ul{list-style:none;margin-top:44px;display:grid;border-top:2px solid var(--asfalto)}
@@ -220,9 +310,7 @@ footer a{color:var(--hueso)}
 @media (max-width:959px){:root{--bar:calc(66px + env(safe-area-inset-bottom))}}
 @media (min-width:960px){.mbar{display:none}}
 
-.demo-flag{position:fixed;right:12px;bottom:calc(var(--bar) + 12px);z-index:55;font-size:12px;background:rgba(238,243,236,.92);color:var(--asfalto);padding:6px 10px;border-radius:99px;font-weight:600}
 @media (max-width:959px){
-  .demo-flag{top:72px;bottom:auto;right:14px;font-size:11px;padding:4px 9px}
   .hud{top:100px}.caps{top:188px}.hero-copy{top:104px}
   .card{padding:16px 18px 18px;border-radius:20px}
   .card h2{font-size:clamp(28px,7.6vw,40px)}
@@ -238,14 +326,36 @@ footer a{color:var(--hueso)}
 <body>
 <a class="skip" href="#servicios">Ir a los servicios</a>
 
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pp pt"><span class="wmx"><small>Control total</small><span class="m"><b>Plagas</b></span><span class="m"><i>UY</i></span></span><div class="pcar" id="pcar"></div></div>
+  <div class="pp pb"><div class="road"></div><p class="tag">Control de plagas, puerta a puerta</p></div>
+</div>
+<noscript><style>.pre{display:none}</style></noscript>
+
 <header class="top">
-  <a href="#inicio" aria-label="Plagas UY, inicio"><span class="wm" aria-hidden="true"><small>Control total</small><b>Plagas</b><i>UY</i></span></a>
-  <nav aria-label="Principal">
-    <a href="#servicios">Servicios</a><a href="#flota">Flota</a><a href="#resenas">Reseñas</a><a href="#bases">Bases</a><a href="#contacto">Contacto</a>
-  </nav>
+  <a class="brand" href="#inicio" aria-label="Plagas UY, inicio"><span class="wm" aria-hidden="true"><small>Control total</small><b>Plagas</b><i>UY</i></span></a>
   <a class="tel" href="tel:+59894959197">094 95 91 97</a>
-  <a class="cta" href="#contacto">Pedí tu presupuesto</a>
+  <a class="hdr-cta" href="#contacto">Pedí tu presupuesto</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="bl" aria-hidden="true"><i></i><i></i></span><span class="bt"><span>Menú</span><span aria-hidden="true">Cerrar</span></span></button>
 </header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" inert>
+  <div class="menu-in">
+    <nav aria-label="Principal"><ul>
+      <li><a href="#flota" style="transition-delay:calc(.18s + 0*.05s)"><span class="n">La flota</span><small>24 móviles propios</small></a></li>
+      <li><a href="#servicios" style="transition-delay:calc(.18s + 1*.05s)"><span class="n">Servicios</span><small>Termitas, roedores, insectos y más</small></a></li>
+      <li><a href="#credenciales" style="transition-delay:calc(.18s + 2*.05s)"><span class="n">Credenciales</span><small>ISO 9001:2015 y habilitación del MSP</small></a></li>
+      <li><a href="#resenas" style="transition-delay:calc(.18s + 3*.05s)"><span class="n">Reseñas</span><small>Opiniones de clientes reales</small></a></li>
+      <li><a href="#bases" style="transition-delay:calc(.18s + 4*.05s)"><span class="n">Bases</span><small>Montevideo, Canelones y Maldonado</small></a></li>
+      <li><a href="#contacto" style="transition-delay:calc(.18s + 5*.05s)"><span class="n">Contacto</span><small>Te respondemos a la brevedad</small></a></li>
+    </ul></nav>
+    <div class="menu-foot">
+      <a class="btn v" href="#contacto">Pedí tu presupuesto</a>
+      <div class="row"><a href="https://wa.me/59893323269"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4Z"/></svg>WhatsApp</a><a href="tel:+59894959197"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>094 95 91 97</a></div>
+      <p><i aria-hidden="true"></i>Urgencias las 24 horas, todos los días.</p>
+    </div>
+  </div>
+</div>
 
 <main id="inicio">
 <section class="ride" id="recorrido" aria-label="Recorrido de un móvil de Plagas UY">
@@ -267,7 +377,6 @@ footer a{color:var(--hueso)}
       <h1>Control de plagas, puerta a puerta.</h1>
       <p>Más de 25 años y 24 móviles propios en Montevideo, Canelones y Maldonado.</p>
       <div class="acts">
-        <a class="btn v" href="#contacto">Pedí tu presupuesto</a>
         <div class="cue" id="cue" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Deslizá para seguir al móvil</div>
       </div>
     </div>
@@ -286,22 +395,24 @@ footer a{color:var(--hueso)}
   <div class="wrap">
     <h2>24 móviles propios. No es una forma de decir.</h2>
     <p class="intro">Es la mayor flota dedicada exclusivamente al control de plagas del país, y es nuestra, no tercerizada. Por eso cuando llamás por una urgencia hay un móvil disponible, no una lista de espera.</p>
-    <div class="grid">
-      <div>
-        <div class="big24" aria-hidden="true">24</div>
-        <div class="facts">
-          <div><h3>Dedicación exclusiva</h3><p>Más de 25 años haciendo únicamente control de plagas. Es nuestra especialidad total.</p></div>
-          <div><h3>Urgencias 24 horas</h3><p>Cuando la plaga no espera, nosotros tampoco. Respuesta real las 24 h.</p></div>
-        </div>
-      </div>
-      <figure>
-        <div class="photos">
-          <img src="https://plagas.uy/img/flota-y-sede-plagas-uy.webp" alt="Sede de Plagas UY con parte de la flota de 24 móviles estacionada" loading="lazy" width="1000" height="456">
-          <img src="https://plagas.uy/img/flota-electrica-plagas-uy.webp" alt="Móviles eléctricos de Plagas UY cargando en la base" loading="lazy" width="1000" height="756">
-          <img src="https://plagas.uy/img/flota-aerea-plagas-uy.webp" alt="Vista aérea de los móviles de Plagas UY en la sede" loading="lazy" width="1000" height="756">
-        </div>
-        <figcaption>Nuestra sede, con parte de la flota. Móviles eléctricos cargando en la base, listos para salir.</figcaption>
-      </figure>
+  </div>
+  <figure class="gallery">
+    <div class="photos" id="photos" tabindex="0" aria-label="Fotos de la flota">
+      <img src="img/flota-movil.jpg" alt="Un móvil de Plagas UY, BYD eléctrico negro con verde, frente a la sede" width="900" height="1125">
+      <img src="img/flota-sede.jpg" alt="Varios móviles de la flota estacionados frente a la sede de Plagas UY" width="1200" height="675">
+      <img src="img/flota-fila.jpg" alt="Móviles de Plagas UY en fila, con el ploteo verde en las puertas" width="1200" height="900">
+      <img src="img/flota-aerea.jpg" alt="Vista aérea de tres móviles cargando en la base" width="1200" height="900">
+      <img src="img/flota-frente.jpg" alt="La sede de Plagas UY con la flota estacionada en el frente" width="1200" height="540">
+    </div>
+    <figcaption class="wrap">Nuestra sede y parte de la flota: BYD eléctricos que cargan en la base y salen listos para el próximo servicio.</figcaption>
+  </figure>
+  <div class="wrap fgrid">
+    <div class="big24" aria-hidden="true">24</div>
+    <div class="facts">
+      <div><h3>Más de 25 años</h3><p>Haciendo únicamente control de plagas. Es nuestra especialidad total.</p></div>
+      <div><h3>Urgencias 24 horas</h3><p>Cuando la plaga no espera, nosotros tampoco. Respuesta real a cualquier hora.</p></div>
+      <div><h3>Flota eléctrica</h3><p>Móviles BYD propios, identificados y equipados para llegar rápido a tu puerta.</p></div>
+      <div><h3>Tres departamentos</h3><p>Bases en Montevideo, Canelones y Maldonado para estar siempre cerca.</p></div>
     </div>
   </div>
 </section>
@@ -387,6 +498,7 @@ footer a{color:var(--hueso)}
   <div class="wrap">
     <span><span class="wm" aria-hidden="true"><small>Control total</small><b>Plagas</b><i>UY</i></span><span class="sr">Plagas UY</span></span>
     <span>Control de plagas en Montevideo, Canelones y Maldonado.</span>
+    <span>Propuesta de diseño, no es la web oficial.</span>
     <a href="https://portalclientes.plagas.uy">Portal clientes</a>
   </div>
 </footer>
@@ -395,7 +507,6 @@ footer a{color:var(--hueso)}
   <a href="https://wa.me/59893323269"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4Z"/></svg>WhatsApp</a>
   <a href="tel:+59894959197"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>Llamar</a>
 </nav>
-<div class="demo-flag">Demo, no es la web oficial</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -490,13 +601,64 @@ car.setAttribute('viewBox', '-40 -10 640 260');
 car.innerHTML = carSVG(17, true);
 const wheels = [car.querySelector('#w117'), car.querySelector('#w217')];
 
+/* ---------- Carga: el móvil llega, se abre la calle ---------- */
+(function preload() {
+  const pre = $('#pre'); if (!pre) return;
+  if (/nopace/.test(location.search)) { pre.classList.add('done'); return; } // capturas de revisión
+  $('#pcar').innerHTML = `<svg viewBox="-40 -10 640 260">${carSVG(9, false).replace(/id="w[12]\d+"/g, '')}</svg>`;
+  const t0 = performance.now();
+  const MIN = RM ? 300 : 1250, MAX = 2600;
+  let gone = false;
+  const leave = () => {
+    if (gone) return; gone = true;
+    if (RM) { pre.classList.add('done'); return; }
+    pre.classList.add('out');
+    setTimeout(() => pre.classList.add('done'), 950);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(() => pre.classList.add('go')));
+  const ready = () => setTimeout(leave, Math.max(0, MIN - (performance.now() - t0)));
+  Promise.race([
+    Promise.all([document.fonts ? document.fonts.ready : 0, new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }))]),
+    new Promise(r => setTimeout(r, MAX)),
+  ]).then(ready);
+})();
+
+/* ---------- Menú ---------- */
+(function menu() {
+  const btn = $('#burger'), m = $('#menu'), root = document.documentElement;
+  const others = () => [document.querySelector('main'), document.querySelector('footer'), document.querySelector('.mbar')];
+  let open = false;
+  const set = v => {
+    open = v;
+    const r = btn.getBoundingClientRect();
+    m.style.setProperty('--mx', (r.left + r.width / 2) + 'px');
+    m.style.setProperty('--my', (r.top + r.height / 2) + 'px');
+    root.classList.toggle('is-menu', v);
+    root.classList.toggle('lock', v);
+    btn.setAttribute('aria-expanded', v);
+    btn.setAttribute('aria-label', v ? 'Cerrar menú' : 'Abrir menú');
+    m.inert = !v;
+    others().forEach(el => el && (el.inert = v));
+    if (v) setTimeout(() => m.querySelector('a').focus({ preventScroll: true }), 350);
+  };
+  btn.setAttribute('aria-label', 'Abrir menú');
+  btn.addEventListener('click', () => set(!open));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && open) { set(false); btn.focus(); } });
+  m.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    e.preventDefault(); set(false);
+    const el = document.querySelector(a.getAttribute('href'));
+    setTimeout(() => el && el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }), 420);
+  });
+})();
+
 /* Si la web oficial no responde, la demo no muestra imágenes rotas: ilustra la flota */
 (function fallbackImgs() {
   const gone = img => { img.remove(); const ph = $('.fleet .photos'); if (ph && !ph.querySelector('img') && !ph.querySelector('.fleet-art')) {
     ph.insertAdjacentHTML('beforeend', `<div class="fleet-art" role="img" aria-label="Tres móviles de la flota de Plagas UY"><svg viewBox="-40 -10 1640 260">` +
       [0, 1, 2].map(i => `<g transform="translate(${i * 540} 0)">${carSVG([6, 12, 21][i], false).replace(/id="w[12]d+"/g, '')}</g>`).join('') + '</svg></div>');
     const fc = $('.fleet figcaption'); if (fc) fc.textContent = 'Los móviles de la flota: BYD eléctricos negros con verde.'; } };
-  document.querySelectorAll('img[src^="https://plagas.uy"]').forEach(img => {
+  document.querySelectorAll('.fleet .photos img, img[src^="https://plagas.uy"]').forEach(img => {
     if (img.complete && img.naturalWidth === 0) gone(img); else img.addEventListener('error', () => gone(img));
     img.loading = 'eager';
   });
