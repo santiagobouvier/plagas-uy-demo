@@ -33,7 +33,13 @@ img{max-width:100%;display:block}
 /* ---------- Cabecera ---------- */
 .top{position:fixed;inset:12px 12px auto;z-index:50;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 18px;
   background:rgba(15,21,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;border:1px solid rgba(238,243,236,.08)}
-.top .logo{height:38px;width:auto}
+.wm{display:inline-grid;grid-template-columns:auto auto;align-items:end;column-gap:3px;line-height:1;color:#fff;text-decoration:none}
+.wm small{grid-column:1/-1;font-size:9px;font-weight:700;letter-spacing:.02em;color:#cfe0d6;margin-bottom:1px}
+.wm b{font-variation-settings:'wdth' 100;font-weight:900;font-size:25px;letter-spacing:-.03em}
+.wm i{font-style:normal;font-weight:900;font-size:15px;color:var(--verde);margin-bottom:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fleet-art{grid-column:1/-1;border-radius:16px;background:linear-gradient(#1e2a24,#121815);padding:18px 10px 8px}
+.fleet-art svg{display:block;width:100%;height:auto}
 .top nav{display:none;gap:22px;margin-left:auto;font-size:15px}
 .top nav a{text-decoration:none;opacity:.82}
 .top nav a:hover{opacity:1;color:var(--verde)}
@@ -234,7 +240,7 @@ footer a{color:var(--hueso)}
 <a class="skip" href="#servicios">Ir a los servicios</a>
 
 <header class="top">
-  <a href="#inicio" aria-label="Plagas UY, inicio"><img class="logo" src="https://plagas.uy/logo-plagas-uy.svg" alt="Plagas UY" width="76" height="38"></a>
+  <a href="#inicio" aria-label="Plagas UY, inicio"><span class="wm" aria-hidden="true"><small>Control total</small><b>Plagas</b><i>UY</i></span></a>
   <nav aria-label="Principal">
     <a href="#servicios">Servicios</a><a href="#flota">Flota</a><a href="#resenas">Reseñas</a><a href="#bases">Bases</a><a href="#contacto">Contacto</a>
   </nav>
@@ -383,7 +389,7 @@ footer a{color:var(--hueso)}
 
 <footer>
   <div class="wrap">
-    <img src="https://plagas.uy/logo-plagas-uy.svg" alt="Plagas UY" width="68" height="34">
+    <span><span class="wm" aria-hidden="true"><small>Control total</small><b>Plagas</b><i>UY</i></span><span class="sr">Plagas UY</span></span>
     <span>Control de plagas en Montevideo, Canelones y Maldonado.</span>
     <a href="https://portalclientes.plagas.uy">Portal clientes</a>
   </div>
@@ -486,6 +492,18 @@ const car = $('#car');
 car.setAttribute('viewBox', '-40 -10 640 260');
 car.innerHTML = carSVG(17, true);
 const wheels = [car.querySelector('#w117'), car.querySelector('#w217')];
+
+/* Si la web oficial no responde, la demo no muestra imágenes rotas: ilustra la flota */
+(function fallbackImgs() {
+  const gone = img => { img.remove(); const ph = $('.fleet .photos'); if (ph && !ph.querySelector('img') && !ph.querySelector('.fleet-art')) {
+    ph.insertAdjacentHTML('beforeend', `<div class="fleet-art" role="img" aria-label="Tres móviles de la flota de Plagas UY"><svg viewBox="-40 -10 1640 260">` +
+      [0, 1, 2].map(i => `<g transform="translate(${i * 540} 0)">${carSVG([6, 12, 21][i], false).replace(/id="w[12]d+"/g, '')}</g>`).join('') + '</svg></div>');
+    const fc = $('.fleet figcaption'); if (fc) fc.textContent = 'Los móviles de la flota: BYD eléctricos negros con verde.'; } };
+  document.querySelectorAll('img[src^="https://plagas.uy"]').forEach(img => {
+    if (img.complete && img.naturalWidth === 0) gone(img); else img.addEventListener('error', () => gone(img));
+    img.loading = 'eager';
+  });
+})();
 
 /* ---------- Mundo ---------- */
 const WY = 800; // vereda
