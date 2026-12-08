@@ -66,33 +66,32 @@ img{max-width:100%;display:block}
 .speed{position:absolute;left:0;right:0;bottom:calc(var(--bar) + 4%);height:40%;pointer-events:none;opacity:0}
 .speed i{position:absolute;height:2px;background:linear-gradient(90deg,transparent,rgba(238,243,236,.55));border-radius:2px}
 
-.hero-copy{position:absolute;left:14px;right:14px;top:96px;color:var(--hueso);background:rgba(12,17,15,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(238,243,236,.1);border-radius:24px;padding:20px 18px 18px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
-.hero-copy h1{font-variation-settings:'wdth' 125;font-weight:850;font-size:clamp(30px,8.6vw,84px);line-height:.98;letter-spacing:-.025em;max-width:13ch;color:#fff}
-.hero-copy p{margin-top:12px;font-size:16px;max-width:42ch;color:#dfe8e2;font-weight:500;line-height:1.45}
+.haze{position:absolute;left:0;right:0;top:0;height:64%;background:linear-gradient(var(--sky1) 0%,var(--sky1) 50%,transparent 100%);pointer-events:none}
+.hero-copy{position:absolute;left:22px;right:22px;top:104px;color:#0F1512}
+.hero-copy h1{font-variation-settings:'wdth' 125;font-weight:850;font-size:clamp(36px,10.4vw,92px);line-height:.96;letter-spacing:-.03em;max-width:11ch}
+.hero-copy p{margin-top:14px;font-size:17px;max-width:30ch;color:#1d2a23;font-weight:550;line-height:1.4}
 .facts-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;list-style:none}
 .facts-row li{font-size:12.5px;font-weight:700;line-height:1;padding:7px 9px;border-radius:99px;background:rgba(43,212,90,.14);color:#c9f5d6;border:1px solid rgba(43,212,90,.35);white-space:nowrap}
-.hero-copy .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero-copy .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:20px}
 .hero-copy .acts{flex-wrap:nowrap}
-.hero-copy .acts .btn{flex:1 1 auto;justify-content:center;white-space:nowrap;font-size:15px;padding:13px 14px}
+.hero-copy .acts .btn{white-space:nowrap}
 .btn.o2{background:transparent;color:var(--hueso);border:1.5px solid rgba(238,243,236,.45)}
 .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:750;font-size:16px;padding:14px 18px;border-radius:14px;border:0;cursor:pointer;font-family:inherit}
 .btn.v{background:var(--verde);color:var(--asfalto)}
 .btn.o{background:rgba(15,21,18,.9);color:var(--hueso)}
 .btn svg{width:18px;height:18px;flex:none}
-.cue{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:14px;font-weight:650;color:#dfe8e2;transition:opacity .4s}
+.cue{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;color:#1d2a23;transition:opacity .4s}
 .cue span{display:inline-flex;align-items:center;gap:8px}
-.cue a{color:var(--verde);text-underline-offset:4px}
+
 .cue svg{animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){.cue svg{animation:none}}
 @media (min-width:960px){
-  .hero-copy{left:max(40px,6vw);right:auto;top:112px;width:min(720px,58vw);padding:34px 34px 28px;border-radius:28px}
-  .hero-copy h1{font-size:clamp(46px,4.6vw,80px);max-width:14ch}
+  .hero-copy{left:max(40px,6vw);right:auto;top:128px;width:min(820px,60vw)}
+  .hero-copy h1{font-size:clamp(52px,5.4vw,96px);max-width:12ch}
   .hero-copy p{font-size:18px}
   .facts-row li{font-size:14.5px;padding:9px 12px}
-  .hero-copy .acts .btn{flex:0 0 auto;font-size:16px;padding:14px 18px}
-  .hero-copy p{max-width:46ch}
+  .hero-copy p{font-size:19px;max-width:36ch}
 }
 
 .hud{position:absolute;left:16px;right:16px;top:78px;display:flex;align-items:stretch;justify-content:space-between;gap:10px;color:var(--hueso);transition:opacity .4s;pointer-events:none}
@@ -232,7 +231,7 @@ footer a{color:var(--hueso)}
   .card a{margin-top:10px}
 }
 
-@media (max-height:720px) and (max-width:959px){.hero-copy h1{font-size:clamp(28px,7.6vw,40px)}.hero-copy p{font-size:15px;margin-top:8px}.facts-row{margin-top:10px}.facts-row li{font-size:12.5px;padding:7px 9px}.hero-copy .acts{margin-top:12px}.hero-copy .btn{padding:12px 16px}.cue{margin-top:10px}}
+@media (max-height:720px) and (max-width:959px){.hero-copy{top:96px}.hero-copy h1{font-size:clamp(30px,9vw,40px)}.hero-copy p{font-size:15.5px;margin-top:10px}.hero-copy .acts{margin-top:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -263,17 +262,14 @@ footer a{color:var(--hueso)}
       <ol id="stops"><li></li><li></li><li></li><li></li></ol>
     </div>
 
+    <div class="haze" id="haze" aria-hidden="true"></div>
     <div class="hero-copy" id="hero">
       <h1>Control de plagas, puerta a puerta.</h1>
-      <p>La única flota propia de 24 móviles del país, en Montevideo, Canelones y Maldonado.</p>
-      <ul class="facts-row" aria-label="Por qué Plagas UY">
-        <li>+25 años</li><li>ISO 9001:2015</li><li>Habilitados por el MSP</li><li>Urgencias 24 h</li><li>4,6 en Google</li>
-      </ul>
+      <p>Más de 25 años y 24 móviles propios en Montevideo, Canelones y Maldonado.</p>
       <div class="acts">
         <a class="btn v" href="#contacto">Pedí tu presupuesto</a>
-        <a class="btn o2" href="https://wa.me/59893323269"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4Z"/></svg>WhatsApp</a>
+        <div class="cue" id="cue" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Deslizá para seguir al móvil</div>
       </div>
-      <div class="cue" id="cue"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Deslizá y seguí al móvil</span><a href="#servicios">o andá directo a los servicios</a></div>
     </div>
 
     <div class="caps" id="caps" aria-hidden="true"></div>
@@ -453,39 +449,40 @@ $('#svcList').innerHTML = SVC.map(([n, d, slug]) =>
 $('#form').addEventListener('submit', e => { e.preventDefault(); $('#formNote').textContent = 'Esto es una demo: la consulta no se envía. En la web real llega al equipo de Plagas UY.'; });
 
 /* ---------- Auto (vista lateral, flota negra con verde) ---------- */
-// Silueta de BYD Seagull (el modelo de la flota): hatch chico, voladizos cortos, parabrisas inclinado,
-// techo redondeado que cae a un portón corto. Ploteo como en las fotos: carrocería negra, franja verde
-// que sube hacia atrás, vidrios contorneados en verde y "Plagas UY" grande en las puertas.
-const WR = 42, WX = [92, 436], WCY = 190;
+// BYD Seagull (el modelo de la flota), proporciones reales a escala: 3780 mm de largo, 1540 de alto, 2500 entre ejes.
+// Rasgos: capó corto y alto, parabrisas muy inclinado, techo plano con alerón que sobresale atrás, ventana trasera
+// que sube en escalón hacia el pilar negro, cadera marcada sobre la rueda trasera y revestimiento negro en diagonal.
+// Ploteo de la flota: carrocería negra, franja verde que sube hacia atrás, vidrios contorneados en verde.
+const WR = 45, WX = [92, 436], WCY = 187;
 function carSVG(num, withBeam) {
-  const fins = [0, 72, 144, 216, 288].map(a => `<path d="M-3 -26 Q12 -18 8 -5 Q2 -9 -6 -24 Z" transform="rotate(${a})"/>`).join('');
-  const wheel = (cx, id) => `<path d="M${cx + 47.4} 206 A50 50 0 1 0 ${cx - 47.4} 206 Z" fill="#050706"/>
+  const spokes = [0, 72, 144, 216, 288].map(a => `<path d="M-5 -27 L5 -27 L3 -9 L-3 -9 Z" transform="rotate(${a})"/>`).join('');
+  const arch = cx => `M${cx + 48.8} 205 A52 52 0 1 0 ${cx - 48.8} 205`;
+  const wheel = (cx, id) => `<path d="${arch(cx)} Z" fill="#050706"/><path d="${arch(cx)}" fill="none" stroke="#050706" stroke-width="9"/>
     <g class="wheel" id="${id}" transform="translate(${cx} ${WCY})">
-      <circle r="${WR}" fill="#0a0d0c"/><circle r="${WR - 5}" fill="#151b19"/><circle r="29" fill="#8d9a94"/><circle r="26" fill="#252d2a"/>
-      <g fill="#b9c5bf">${fins}</g><circle r="7" fill="#dfe8e3"/></g>`;
+      <circle r="${WR}" fill="#0a0d0c"/><circle r="${WR - 6}" fill="#1a201e"/><circle r="30" fill="#58625e"/><circle r="27" fill="#2c3431"/>
+      <g fill="#8e9a95">${spokes}</g><circle r="9" fill="#1a201e"/><circle r="4" fill="#c9d3ce"/></g>`;
   return `${withBeam ? `<defs><linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".85"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient></defs>
-    <path class="beam" d="M522 140 L920 92 L920 236 Z" fill="url(#bm)"/>` : ''}
-    <ellipse cx="272" cy="234" rx="262" ry="9" fill="rgba(0,0,0,.35)"/>
-    <path d="M18 206 L12 172 Q9 122 19 90 Q30 52 60 36 Q140 18 252 22 Q278 24 294 38 L376 108 Q456 116 504 130 Q524 138 528 156 L530 188 Q530 204 516 206 L483.4 206 A50 50 0 1 0 388.6 206 L139.4 206 A50 50 0 1 0 44.6 206 Z" fill="#0d110f"/>
-    <path d="M11 110 Q100 146 210 160 Q330 172 530 166 L530 190 Q330 198 210 188 Q100 178 13 150 Z" fill="#2BD45A"/>
-    <path d="M20 160 Q110 192 230 200" fill="none" stroke="#2BD45A" stroke-width="5" stroke-linecap="round"/>
-    <path d="M366 110 L290 42 Q282 35 268 35 L132 34 Q86 36 58 62 L34 98 Q190 116 366 110 Z" fill="#0d110f" stroke="#2BD45A" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M354 105 L288 47 Q282 42 272 42 L228 42 L228 108 Z" fill="#26353b"/>
-    <path d="M216 108 L216 42 L136 41 Q118 42 112 52 L106 104 Q160 110 216 108 Z" fill="#26353b"/>
-    <path d="M95 102 L99 56 Q98 44 86 46 Q66 52 56 70 L44 96 Z" fill="#26353b"/>
-    <path d="M286 52 L300 52 L332 82 L318 82 Z M196 46 L204 46 L204 70 L196 70 Z" fill="#fff" opacity=".13"/>
-    <path d="M378 110 Q456 118 510 134" fill="none" stroke="#2BD45A" stroke-width="5" stroke-linecap="round"/>
-    <path d="M222 114 V198 M362 112 Q370 150 368 190 M102 106 Q94 140 98 180" fill="none" stroke="#2a3430" stroke-width="2.4"/>
-    <path d="M300 122 H318 M186 122 H204" stroke="#3b4a43" stroke-width="4" stroke-linecap="round"/>
-    <path d="M360 106 q4 -12 22 -10 l2 12 Z" fill="#0d110f" stroke="#2BD45A" stroke-width="2"/>
-    <path d="M478 126 Q506 130 524 140 L522 147 Q500 139 476 133 Z" fill="#f2f8ff"/>
-    <path d="M498 186 H528" stroke="#1f2724" stroke-width="5" stroke-linecap="round"/>
-    <path d="M13 100 L30 96 L30 104 L12 108 Z" fill="#ff3b30"/>
-    <path d="M44 44 Q56 28 80 27 L78 33 Q60 35 50 48 Z" fill="#0d110f"/>
-    <text x="236" y="134" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#EEF3EC" opacity=".9">Control total</text>
-    <text x="234" y="162" font-family="Archivo, sans-serif" font-size="32" font-weight="900" fill="#EEF3EC" letter-spacing="-1">Plagas</text>
-    <text x="352" y="162" font-family="Archivo, sans-serif" font-size="19" font-weight="900" fill="#2BD45A">UY</text>
-    <circle cx="160" cy="134" r="13" fill="none" stroke="#EEF3EC" stroke-width="2.5"/><text x="160" y="139.5" text-anchor="middle" font-family="Archivo, sans-serif" font-size="14" font-weight="800" fill="#EEF3EC">${num}</text>
+    <path class="beam" d="M526 128 L920 84 L920 236 Z" fill="url(#bm)"/>` : ''}
+    <ellipse cx="272" cy="234" rx="262" ry="8" fill="rgba(0,0,0,.35)"/>
+    <path d="M16 205 L13 156 Q11 124 18 108 Q24 96 30 90 L44 44 Q48 34 62 32 Q170 22 270 21 Q298 21 314 36 L372 100 Q466 104 504 116 Q530 126 532 156 L532 184 Q532 202 518 205 L484.8 205 A52 52 0 1 0 387.2 205 L140.8 205 A52 52 0 1 0 43.2 205 Z" fill="#0d110f"/>
+    <path d="M15 122 Q200 150 330 162 Q430 170 532 168 L532 186 Q430 188 330 182 Q200 172 14 144 Z" fill="#2BD45A"/>
+    <path d="M150 188 Q260 194 380 196" fill="none" stroke="#2BD45A" stroke-width="4" stroke-linecap="round"/>
+    <path d="M372 104 L316 40 Q306 32 290 32 Q170 30 70 40 Q56 42 50 52 L42 80 Q70 72 100 72 Q124 72 140 90 Q152 104 172 105 Z" fill="#0d110f" stroke="#2BD45A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M358 101 L309 45 Q302 39 291 39 L230 38 L230 102 Z" fill="#26353b"/>
+    <path d="M218 102 L218 38 Q170 38 128 41 Q112 43 108 54 L106 74 Q120 74 132 88 Q144 100 166 102 Z" fill="#26353b"/>
+    <path d="M56 70 L62 52 M68 70 L74 48 M80 70 L86 46 M92 70 L98 46" stroke="#1f2a26" stroke-width="3"/>
+    <path d="M290 46 L304 46 L330 76 L316 76 Z M200 44 L208 44 L208 64 L200 64 Z" fill="#fff" opacity=".13"/>
+    <path d="M128 24 Q80 25 56 28 Q32 32 18 46 L27 50 Q42 39 62 36 Q90 32 126 31 Z" fill="#0d110f" stroke="#2BD45A" stroke-width="2"/>
+    <path d="M384 110 Q240 116 160 112 Q90 108 22 104" fill="none" stroke="#28322e" stroke-width="2.5"/>
+    <path d="M224 106 V186 M366 104 Q376 140 372 176 M128 96 Q120 140 136 178" fill="none" stroke="#2a3430" stroke-width="2.4"/>
+    <path d="M278 113 H296 M168 113 H186" stroke="#3b4a43" stroke-width="4" stroke-linecap="round"/>
+    <path d="M352 98 Q356 86 374 88 L377 100 Z" fill="#0d110f" stroke="#2BD45A" stroke-width="2"/>
+    <path d="M482 113 Q510 117 527 129 L526 136 Q505 125 480 121 Z" fill="#f2f8ff"/>
+    <path d="M16 108 L40 103 L40 110 L14 116 Z" fill="#ff3b30"/>
+    <text x="206" y="128" font-family="Archivo, sans-serif" font-size="10" font-weight="700" fill="#EEF3EC" opacity=".9">Control total</text>
+    <text x="204" y="152" font-family="Archivo, sans-serif" font-size="28" font-weight="900" fill="#EEF3EC" letter-spacing="-1">Plagas</text>
+    <text x="307" y="152" font-family="Archivo, sans-serif" font-size="17" font-weight="900" fill="#2BD45A">UY</text>
+    <circle cx="164" cy="132" r="12" fill="none" stroke="#EEF3EC" stroke-width="2.5"/><text x="164" y="137" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="800" fill="#EEF3EC">${num}</text>
     ${wheel(WX[0], 'w1' + num)}${wheel(WX[1], 'w2' + num)}`;
 }
 const car = $('#car');
@@ -816,16 +813,17 @@ function measure() {
   barPx = parseFloat(getComputedStyle($('.ground')).height) || 0;
   s = Math.min((vh - barPx) * (vw < 960 ? 1 : .7) / 1000, vw / 1100);
   carL = vw < 960 ? vw * .06 : vw * .14;
-  // en celular cada tramo ocupa menos scroll, para que el recorrido no se haga largo
-  ride.style.height = `calc(${TOTAL * (vw < 960 ? 78 : 100)}svh + 100svh)`;  for (const L of [farL, midL, worldL]) {
+  // cada tramo pide un recorrido de dedo cómodo: en celular algo más que una pantalla
+  ride.style.height = `calc(${TOTAL * (vw < 960 ? 100 : 110)}svh + 100svh)`;  for (const L of [farL, midL, worldL]) {
     L.style.height = (1000 * s) + 'px';
     const sv = L.firstElementChild, vbw = +sv.getAttribute('width');
     sv.style.width = (vbw * s) + 'px'; sv.style.height = (1000 * s) + 'px';
   }
   scenes.forEach((sc, i) => fitScene(i));
-  car.style.width = (640 * s) + 'px'; car.style.height = (260 * s) + 'px';
-  car.style.left = (carL - 40 * s) + 'px';
-  car.style.bottom = `calc(var(--bar) + ${27 * s}px)`;
+  const cs = vw < 960 ? s * 1.2 : s; // en celular el auto un poco más grande, es el protagonista
+  car.style.width = (640 * cs) + 'px'; car.style.height = (260 * cs) + 'px';
+  car.style.left = (carL - 40 * cs) + 'px';
+  car.style.bottom = `calc(var(--bar) + ${27 * cs}px)`;
   const sp = $('#speed'); sp.innerHTML = [...Array(14)].map((_, i) => `<i style="top:${(i * 37) % 100}%;left:${(i * 53) % 90}%;width:${60 + (i * 29) % 140}px"></i>`).join('');
 }
 measure(); addEventListener('resize', () => { measure(); target = readScroll(); });
@@ -840,12 +838,30 @@ let target = readScroll(), cur = target, lastX = X[0], vel = 0, lastT = performa
 addEventListener('scroll', () => { target = readScroll(); }, { passive: true });
 
 const hud = $('#hud'), clockEl = $('#clock'), whereEl = $('#where'), stopsEl = [...document.querySelectorAll('#stops li')];
-const hero = $('#hero'), cue = $('#cue'), callEl = $('#call'), speedEl = $('#speed');
+const haze = $('#haze'), hero = $('#hero'), cue = $('#cue'), callEl = $('#call'), speedEl = $('#speed');
 const fmt = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 
+// unidades de recorrido por segundo como máximo, según lo que se ve en ese momento
+const NOPACE = /nopace/.test(location.search); // solo para capturas de revisión
+function paceAt(u) {
+  if (NOPACE) return 1e9;
+  let i = SEG.findIndex(sg => u < sg.a + sg.len); if (i < 0) i = SEG.length - 1;
+  const sg = SEG[i], t = (u - sg.a) / sg.len;
+  if (sg.k === 'visit') return t > .2 && t < .8 ? .6 : 1.3;
+  if (sg.k === 'drive') return t > .3 && t < .8 ? .55 : 1.5;
+  return 1.5;
+}
 function frame(now) {
   const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
-  cur = RM ? target : cur + (target - cur) * (1 - Math.exp(-dt * 7));
+  // Ritmo: sigue al dedo con suavidad, pero con un tope de velocidad. Donde hay texto para leer
+  // el tope es más bajo, así un scroll fuerte no se saltea las tarjetas. Fuera del recorrido, va directo.
+  const rr = ride.getBoundingClientRect();
+  if (RM || rr.bottom < 0 || rr.top > vh) cur = target;
+  else {
+    let step = (target - cur) * (1 - Math.exp(-dt * 6));
+    const lim = paceAt(cur) * dt;
+    cur += clamp(step, -lim, lim);
+  }
   if (Math.abs(target - cur) < 1e-4) cur = target;
   const u = cur;
   let si = SEG.findIndex(sg => u < sg.a + sg.len); if (si < 0) si = SEG.length - 1;
@@ -883,6 +899,7 @@ function frame(now) {
   hero.style.opacity = (1 - heroOut).toFixed(3);
   hero.style.transform = `translate3d(${(-heroOut * 60).toFixed(1)}px,${(-heroOut * 20).toFixed(1)}px,0)`;
   hero.style.visibility = heroOut >= 1 ? 'hidden' : 'visible';
+  haze.style.opacity = (1 - heroOut).toFixed(3);
   hud.style.opacity = (sg.k === 'intro' ? 0 : sg.k === 'drive' && sg.i === 0 ? sstep(.2, .5, t) : 1).toFixed(3);
   cue.style.opacity = u < .15 ? 1 : 0;
 
